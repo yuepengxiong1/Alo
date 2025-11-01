@@ -1,3 +1,40 @@
-.title {
-    color: green;
+.button {
+    display: inline-block;
+    color: black;
+    background-color: #F1F1F1;
+    text-decoration: none;
+    text-align: center;
+    padding: 5px;
+    margin-top: 15px;
+    border: 1px solid black;
+    border-radius: 6px;
+    box-shadow: 1px 1px 4px #696969;
+}
+
+#popup {
+    position: absolute;
+    top: 35%;
+    left: 37.5%;
+    background-color: #A4A4A4;
+    text-align: center;
+    width: 20%;
+    height: 15%;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#signup-popup {
+    position: absolute;
+    top: 35%;
+    left: 35%;
+    background-color: #A4A4A4;
+    text-align: center;
+    width: 25%;
+    height: 20%;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#success-body {
+    text-align: center;
 }
