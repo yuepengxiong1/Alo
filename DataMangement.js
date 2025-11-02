@@ -103,3 +103,8 @@ function loadData(type){
         console.log("Error: Current User Undefined");
     }
 }
+
+//Removes the designated item from the specified list, lists are (C)hallenges and (A)ccepted, keep in mind that the challenge lists are indexed at 0 as the start
+function removeEntry(list , number){
+    
+}
