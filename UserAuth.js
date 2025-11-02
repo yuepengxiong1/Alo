@@ -1,17 +1,19 @@
+//Button elements
 var loginButton = document.getElementById("login-button");
 var signupButton = document.getElementById("signup-button");
 var deleteButton = document.getElementById("delete-button");
-var greeting = document.getElementById("success");
 
+//Text input fields
 var username = document.getElementById("login-username");
 var newUser = document.getElementById("signup-username");
 var displayName = document.getElementById("display-name");
 var birthday = document.getElementById("birthday");
 var deleteUsername = document.getElementById("delete-username");
 
-var userGreeting = "Welcome, user!";
+//Array for User objects
 const users = [];
 
+//Constructor for the User object
 function User(username, displayName, birthday) {
     this.username = username;
     this.displayName = displayName;
@@ -21,13 +23,7 @@ function User(username, displayName, birthday) {
     }
 }
 
-var signUp = function() {
-    console.log(usersToString());
-    addUser(newUser.value, displayName.value, birthday.value);
-    console.log(usersToString());
-    fetchUserData(newUser.value);
-};
-
+//Adds User object to array
 var addUser = function(name, displayName, birthday) {
     if (isDuplicate(name) == false) {
         users.push(new User(name, displayName, birthday));
@@ -36,6 +32,7 @@ var addUser = function(name, displayName, birthday) {
     }
 };
 
+//Checks if a username is already in the list, contigency for if list is empty
 var isDuplicate = function(testName) {
     if (!users.length) {
         return false;
@@ -50,17 +47,9 @@ var isDuplicate = function(testName) {
     }
 };
 
-var fetchUserData = function(username) {
-    var index = getUserIndex(username);
-    if (index != -1) {
-       userGreeting = "Welcome, " + users[index].displayName + "!";
-    } else {
-        alert("User not found.");
-    }
-};
-
+//Removes user from array if their username is in it
+//TO-DO: Delete user data too
 var deleteUser = function(username) {
-    console.log(usersToString());
     var index = getUserIndex(username);
      if (index != -1) {
         var confirmed = window.confirm("Are you sure you want to delete your account?");
@@ -70,9 +59,9 @@ var deleteUser = function(username) {
     } else {
         alert("User not found. Try another username.");
     }
-    console.log(usersToString());
 };
 
+//Gets the index of a User object in the array by the username
 var getUserIndex = function(targetUsername) {
     var index = -1;
     for (var i=0; i<users.length; i++) {
@@ -84,22 +73,10 @@ var getUserIndex = function(targetUsername) {
     return index;
 };
 
-var usersToString = function() {
-    var result;
-    if (!users.length) {
-        result = "List is empty.";
-    } else {
-        result = "Users: "
-        for (var i=0; i<users.length; i++) {
-            result += users[i].toString() + " ";
-        }
-    }
-    return result;
-};
-
+//Once the page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons (if they are loaded)
 window.onload = function() {
     if (signupButton != null) {
-        signupButton.addEventListener("click", signUp);
+        signupButton.addEventListener("click", function() {addUser(newUser.value, displayName.value, birthday.value);});
     }
 
     if (loginButton != null) {
@@ -107,7 +84,6 @@ window.onload = function() {
     }
 
     if (deleteButton != null) {
-        greeting.textContent = userGreeting;
         deleteButton.addEventListener("click", function() {deleteUser(deleteUsername.value);});
     }
 };
