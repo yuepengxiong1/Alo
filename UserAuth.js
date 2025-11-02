@@ -9,16 +9,22 @@ var displayName = document.getElementById("display-name");
 var birthday = document.getElementById("birthday");
 var deleteUsername = document.getElementById("delete-username");
 
+var userGreeting = "Welcome, user!";
 const users = [];
 
-function User(name, displayName, birthday) {
-    this.name = name;
+function User(username, displayName, birthday) {
+    this.username = username;
     this.displayName = displayName;
     this.birthday = birthday;
+    this.toString = function() {
+        return displayName + " (" + username + ")";
+    }
 }
 
 var signUp = function() {
+    console.log(usersToString());
     addUser(newUser.value, displayName.value, birthday.value);
+    console.log(usersToString());
     fetchUserData(newUser.value);
 };
 
@@ -31,11 +37,15 @@ var addUser = function(name, displayName, birthday) {
 };
 
 var isDuplicate = function(testName) {
-    for (var i=0; i<=users.length; i++) {
-        if (users[i].username.equals(testName)) {
-            return true;
-        } else {
-            return false;
+    if (!users.length) {
+        return false;
+    } else {
+        for (var i=0; i<users.length; i++) {
+            if (users[i].username == testName) {
+                return true;
+            } else {
+                return false;
+            }
         }
     }
 };
@@ -43,13 +53,14 @@ var isDuplicate = function(testName) {
 var fetchUserData = function(username) {
     var index = getUserIndex(username);
     if (index != -1) {
-        greeting.textContent = "Welcome, " + users[index].displayName + "!";
+       userGreeting = "Welcome, " + users[index].displayName + "!";
     } else {
         alert("User not found.");
     }
 };
 
 var deleteUser = function(username) {
+    console.log(usersToString());
     var index = getUserIndex(username);
      if (index != -1) {
         var confirmed = window.confirm("Are you sure you want to delete your account?");
@@ -59,12 +70,13 @@ var deleteUser = function(username) {
     } else {
         alert("User not found. Try another username.");
     }
+    console.log(usersToString());
 };
 
-var getUserIndex = function(username) {
+var getUserIndex = function(targetUsername) {
     var index = -1;
-    for (var i=0; i<=users.length; i++) {
-        if (users[i].username.equals(username)) {
+    for (var i=0; i<users.length; i++) {
+        if (users[i].username == targetUsername) {
             index=i;
             break;
         }
@@ -72,9 +84,30 @@ var getUserIndex = function(username) {
     return index;
 };
 
+var usersToString = function() {
+    var result;
+    if (!users.length) {
+        result = "List is empty.";
+    } else {
+        result = "Users: "
+        for (var i=0; i<users.length; i++) {
+            result += users[i].toString() + " ";
+        }
+    }
+    return result;
+};
+
 window.onload = function() {
-    console.log("Page loaded");
-    signupButton.addEventListener("click", signUp);
-    loginButton.addEventListener("click", function() {fetchUserData(username.value);});
-    deleteButton.addEventListener("click", function() {deleteUser(deleteUsername.value);});
+    if (signupButton != null) {
+        signupButton.addEventListener("click", signUp);
+    }
+
+    if (loginButton != null) {
+        loginButton.addEventListener("click", function() {fetchUserData(username.value);});
+    }
+
+    if (deleteButton != null) {
+        greeting.textContent = userGreeting;
+        deleteButton.addEventListener("click", function() {deleteUser(deleteUsername.value);});
+    }
 };
