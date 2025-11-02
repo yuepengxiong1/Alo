@@ -1,3 +1,4 @@
+//LAST UPDATED : 11/1/2025 9:58PM
 
 //Use in login/logoff, for login set the username value to the needed user. For logoff, set it to null (might be able to alternatively leave it empty)
 function setCurrentUser(username){
