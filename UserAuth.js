@@ -1,4 +1,7 @@
-import "./DataMangement.js";
+import {setCurrentUser} from "./DataManagement.js";
+import {saveData} from "./DataManagement.js";
+import {loadData} from "./DataManagement.js";
+import {removeEntry} from "./DataManagement.js";
 
 //Button elements
 var loginButton = document.getElementById("login-button");
@@ -6,7 +9,7 @@ var signupButton = document.getElementById("signup-button");
 var deleteButton = document.getElementById("delete-button");
 
 //Text input fields
-var username = document.getElementById("login-username");
+var username = document.getElementById("usernameTextField");
 var newUser = document.getElementById("signup-username");
 var displayName = document.getElementById("display-name");
 var birthday = document.getElementById("birthday");
@@ -15,7 +18,6 @@ var deleteUsername = document.getElementById("delete-username");
 //text
 var notifyUserText = document.getElementById("textFieldMessage");
 var greeting = document.getElementById("greeting");
-var greetingText = "greetingText was not modified";
 
 //Array for User objects
 const users = [];
@@ -32,20 +34,23 @@ function User(username, displayName, birthday) {
 
 //Adds User object to array
 var addUser = function(name, displayName, birthday) {
-    console.log("addUser called.");
-    console.log("Printed from addUser:" + users.toString());
+    console.log("Users, printed from addUser: " + users.toString());
     if (isDuplicate(name) == false) {
         users.push(new User(name, displayName, birthday));
-        console.log("Printed from addUser:" + users.toString());
+        setCurrentUser(name);
+        saveData("DS", displayName);
+        saveData("BD", birthday);
+        console.log("Current display name: " + loadData("DS"));
+        console.log("Current birthday: " + loadData("BD"));
+        console.log("Users, printed from addUser: " + users.toString());
     } else {
         alert("Username is already taken, please pick another.");
         notifyUserText.textContent = "Username is already taken, please pick another.";
-        console.log("User not added.");
+        console.log("Printed from addUser: User not added.");
     }
-    console.log("addUser finished.");
 };
 
-//Checks if a username is already in the list, contigency for if list is empty
+//Checks if a username is already in the list, plus contingency for if list is empty
 var isDuplicate = function(testName) {
     if (!users.length) {
         return false;
@@ -61,21 +66,14 @@ var isDuplicate = function(testName) {
 };
 
 var signUp = function() {
-    console.log("signUp called.");
-    console.log("Printed from signUp:" + users.toString());
     addUser(newUser.value, displayName.value, birthday.value);
-    console.log("Printed from signUp:" + users.toString());
     fetchUserData(newUser.value);
-    console.log("signUp finished, greetingText is currently: " + greetingText);
 };
 
 //Sets the current user in local storage and loads their data accordingly
 var fetchUserData = function(username) {
-    console.log("fetchUserData called.");
-    setCurrentUser(username);
     console.log("Current user: " + loadData("DS"));
-    greetingText = "Welcome, " + loadData("DS") + "!";
-    console.log("fetchUserData finished, greetingText set to: " + greetingText);
+    window.location.href = "./temp.html";
 };
 
 //Removes user from array if their username is in it
@@ -108,7 +106,7 @@ var getUserIndex = function(targetUsername) {
 
 //Once the page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons (if they are loaded)
 window.onload = function() {
-    console.log("Page loaded");
+
     if (signupButton != null) {
         signupButton.addEventListener("click", signUp);
     }
@@ -119,6 +117,6 @@ window.onload = function() {
 
     if (deleteButton != null && greeting != null) {
         deleteButton.addEventListener("click", function() {deleteUser(deleteUsername.value);});
-        greeting.textContent = greetingText;
+        greeting.textContent = "Welcome, " + loadData("DS") + "!"
     }
 };

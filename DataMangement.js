@@ -1,17 +1,17 @@
 //LAST UPDATED : 11/1/2025 9:58PM
 
 //Use in login/logoff, for login set the username value to the needed user. For logoff, set it to null (might be able to alternatively leave it empty)
-function setCurrentUser(username){
+export function setCurrentUser(username){
     if(username == null){
-        localStore.removeItem("CurrentUser");
+        localStorage.removeItem("CurrentUser");
     }else{
         localStorage.setItem("CurrentUser", username);
     }
 }
 
 //Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), FT = (F)inished (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography
-function saveData(type , data){
-    let user = localStorage.getItem(CurrentUser);
+export function saveData(type , data){
+    let user = localStorage.getItem("CurrentUser");
     if(user != null){
         if(type.charAt(0)=="C"){
             let temp = "";
@@ -37,17 +37,17 @@ function saveData(type , data){
                 console.log("Error: Invalid Challenge Number");
             }
         }else if(type == "FT"){
-            LocalStorage.setItem(user + ":FinishedTasks", localStorage.getItem(user + ":CompletedTasks") + data);
+            localStorage.setItem(user + ":FinishedTasks", localStorage.getItem(user + ":CompletedTasks") + data);
         }else if(type == "LO"){
-            LocalStorage.setItem(user + ":LastOnline", data);
+            localStorage.setItem(user + ":LastOnline", data);
         }else if(type == "PS"){
-            LocalStorage.setItem(user + ":PlantScore", data);
+            localStorage.setItem(user + ":PlantScore", data);
         }else if(type == "DS"){
-            LocalStorage.setItem(user + ":DisplayName", data);
+            localStorage.setItem(user + ":DisplayName", data);
         }else if(type == "BD"){
-            LocalStorage.setItem(user + ":BirthDay", data);
+            localStorage.setItem(user + ":BirthDay", data);
         }else if(type == "BI"){
-            LocalStorage.setItem(user + ":BIo", data);
+            localStorage.setItem(user + ":BIo", data);
         }else{
             console.log("Error: Invalid Data Type");
         }
@@ -57,8 +57,8 @@ function saveData(type , data){
 }
 
 //Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), FT = (F)inished (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
-function loadData(type){  
-    let user = localStorage.getItem(CurrentUser);
+export function loadData(type){  
+    let user = localStorage.getItem("CurrentUser");
     if(user != null){
         if(type.charAt(0)=="C"){
             let temp = "";
@@ -82,17 +82,17 @@ function loadData(type){
                 console.log("Error: Invalid Challenge Number");
             }
         }else if(type == "CT"){
-            LocalStorage.getItem(user + ":CompletedTasks");
+            localStorage.getItem(user + ":CompletedTasks");
         }else if(type == "LO"){
-            LocalStorage.getItem(user + ":LastOnline");
+            localStorage.getItem(user + ":LastOnline");
         }else if(type == "PS"){
-            LocalStorage.getItem(user + ":PlantScore");
+            localStorage.getItem(user + ":PlantScore");
         }else if(type == "DS"){
-            LocalStorage.getItem(user + ":DisplayName");
+            localStorage.getItem(user + ":DisplayName");
         }else if(type == "BD"){
-            LocalStorage.getItem(user + ":BirthDay");
+            localStorage.getItem(user + ":BirthDay");
         }else if(type == "BI"){
-            LocalStorage.getItem(user + ":BIo");
+            localStorage.getItem(user + ":BIo");
         }else if(type == "HC"){
             localStorage.getItem(user + "HighestAvailable");
         }else if(type == "HA"){
@@ -106,6 +106,6 @@ function loadData(type){
 }
 
 //Removes the designated item from the specified list, lists are (C)hallenges and (A)ccepted, keep in mind that the challenge lists are indexed at 0 as the start
-function removeEntry(list , number){
+export function removeEntry(list , number){
     
 }
