@@ -66,7 +66,7 @@ function loadData(type){
                 temp+=type.charAt(i);
             }
             if(!Number.isNan(parseInt(temp))){
-                localStorage.getItem(user + ":Challenge" + temp);
+                return(localStorage.getItem(user + ":Challenge" + temp));
             }else{
                 console.log("Error: Invalid Challenge Number");
             }
@@ -77,26 +77,26 @@ function loadData(type){
                 temp+=type.charAt(i);
             }
             if(!Number.isNan(parseInt(temp))){
-                localStorage.getItem(user + ":Accepted" + temp, data);
+                return(localStorage.getItem(user + ":Accepted" + temp, data));
             }else{
-                console.log("Error: Invalid Challenge Number");
+                (console.log("Error: Invalid Challenge Number"));
             }
         }else if(type == "CT"){
-            LocalStorage.getItem(user + ":CompletedTasks");
+            return(LocalStorage.getItem(user + ":CompletedTasks"));
         }else if(type == "LO"){
-            LocalStorage.getItem(user + ":LastOnline");
+            return(LocalStorage.getItem(user + ":LastOnline"));
         }else if(type == "PS"){
-            LocalStorage.getItem(user + ":PlantScore");
+            return(LocalStorage.getItem(user + ":PlantScore"));
         }else if(type == "DS"){
-            LocalStorage.getItem(user + ":DisplayName");
+            return(LocalStorage.getItem(user + ":DisplayName"));
         }else if(type == "BD"){
-            LocalStorage.getItem(user + ":BirthDay");
+            return(LocalStorage.getItem(user + ":BirthDay"));
         }else if(type == "BI"){
-            LocalStorage.getItem(user + ":BIo");
+            return(LocalStorage.getItem(user + ":BIo"));
         }else if(type == "HC"){
-            localStorage.getItem(user + "HighestAvailable");
+            return(localStorage.getItem(user + "HighestAvailable"));
         }else if(type == "HA"){
-            localStorage.getItem(user + "HighestAccepted");
+            return(localStorage.getItem(user + "HighestAccepted"));
         }else{
             console.log("Error: Invalid Data Type");
         }
@@ -108,4 +108,22 @@ function loadData(type){
 //Removes the designated item from the specified list, lists are (C)hallenges and (A)ccepted, keep in mind that the challenge lists are indexed at 0 as the start
 function removeEntry(list , number){
     
+}
+
+function deleteUser(){
+    setCurrentUser(null);
+    localStorage.removeItem(user + ":CompletedTasks");
+    localStorage.removeItem(user + ":LastOnline");
+    localStorage.removeItem(user + ":PlantScore");
+    localStorage.removeItem(user + ":DisplayName");
+    localStorage.removeItem(user + ":BirthDay");
+    localStorage.removeItem(user + ":BIo");
+    for(i=0 ; i<localStorage.getItem("HighestAvailable") ; i++){
+        localStorage.removeItem(user + ":Challenge" + temp);
+    }
+    for(i=0 ; i<localStorage.getItem("HighestAccepted") ; i++){
+        localStorage.removeItem(user + ":Accepted" + temp);
+    }
+    localStorage.removeItem(user + "HighestAvailable");
+    localStorage.removeItem(user + "HighestAccepted");
 }
