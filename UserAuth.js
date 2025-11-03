@@ -79,12 +79,23 @@ var getUserIndex = function(targetUsername) {
 
 //Once the page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons (if they are loaded)
 window.onload = function() {
+    loginButton = document.getElementById("login-button");
     if (signupButton != null) {
         signupButton.addEventListener("click", function() {addUser(newUser.value, displayName.value, birthday.value);});
     }
 
     if (loginButton != null) {
-        loginButton.addEventListener("click", function() {fetchUserData(username.value);});
+        try {
+            loginButton.addEventListener("click", function() {fetchUserData(username.value);});
+            if(fetchUserData(username.value)){
+            notifyUserText.textContent = "hello";
+        }else{
+            notifyUserText.textContent = "sad";
+        }
+        } catch (error) {
+            notifyUserText.textContent = "not found";
+        }
+
     }
 
     if (deleteButton != null) {
