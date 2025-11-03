@@ -20,7 +20,7 @@ function saveData(type , data){
             }
             if(!Number.isNan(parseInt(temp))){
                 localStorage.setItem(user + ":Challenge" + temp, data);
-                localStorage.setItem(user +":HighestAvailable",parseInt(temp));
+                localStorage.setItem(user +":HighestChallenge",parseInt(temp));
             }else{
                 console.log("Error: Invalid Challenge Number");
             }
@@ -94,7 +94,7 @@ function loadData(type){
         }else if(type == "BI"){
             return(LocalStorage.getItem(user + ":BIo"));
         }else if(type == "HC"){
-            return(localStorage.getItem(user + "HighestAvailable"));
+            return(localStorage.getItem(user + "HighestChallenge"));
         }else if(type == "HA"){
             return(localStorage.getItem(user + "HighestAccepted"));
         }else{
@@ -105,9 +105,25 @@ function loadData(type){
     }
 }
 
-//Removes the designated item from the specified list, lists are (C)hallenges and (A)ccepted, keep in mind that the challenge lists are indexed at 0 as the start
+//Removes the designated item from the specified list, lists are (C)hallenges and (A)ccepted, keep in mind that the challenge lists are indexed at 1 as the start
 function removeEntry(list , number){
-    
+    if(list != 'C' && list != 'A'){
+        console.log("Error: Invalid List Selected");
+    }else{
+        let listType = "placehold";
+        if(list == 'C'){
+            listType="Challenge";
+        }else{
+            listType="Accepted";
+        }
+        
+        localStorage.removeItem(localStorage.getItem("CurrentUser") + ":" + listType + number);
+        for(int i = number+1 ; i <localStorage.getItem(user + "Highest" + listType) ; i++){
+            localStorage.setItem(user + ":" + listType + (i-1), localStorage.getItem(user + ":" + listType + i));
+        }
+        localStorage.removeItem(localStorage.getItem("CurrentUser" + ":" + listType + localStorage.getItem(user + "Highest" + listType)));
+        localStorage.setItem(user + "Highest" + listType, localStorage.getItem(user + "Highest" + listType) - 1);
+    }
 }
 
 function deleteUser(){
@@ -118,12 +134,12 @@ function deleteUser(){
     localStorage.removeItem(user + ":DisplayName");
     localStorage.removeItem(user + ":BirthDay");
     localStorage.removeItem(user + ":BIo");
-    for(i=0 ; i<localStorage.getItem("HighestAvailable") ; i++){
+    for(i=0 ; i<localStorage.getItem("HighestChallenge") ; i++){
         localStorage.removeItem(user + ":Challenge" + temp);
     }
     for(i=0 ; i<localStorage.getItem("HighestAccepted") ; i++){
         localStorage.removeItem(user + ":Accepted" + temp);
     }
-    localStorage.removeItem(user + "HighestAvailable");
+    localStorage.removeItem(user + "HighestChallenge");
     localStorage.removeItem(user + "HighestAccepted");
 }
