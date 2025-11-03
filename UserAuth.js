@@ -77,6 +77,8 @@ var getUserIndex = function(targetUsername) {
     return index;
 };
 
+
+
 //Once the page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons (if they are loaded)
 window.onload = function() {
     loginButton = document.getElementById("login-button");
@@ -85,6 +87,7 @@ window.onload = function() {
     }
 
     if (loginButton != null) {
+        notifyUserText.textContent = "hello";
         try {
             loginButton.addEventListener("click", function() {fetchUserData(username.value);});
             if(fetchUserData(username.value)){
