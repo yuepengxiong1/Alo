@@ -4,16 +4,16 @@
         <meta charset="UTF-8" />
         <title>Login Successful</title>
         <link rel="stylesheet" href="styles.css" />
-        <script src="UserAuth.js" defer></script>
+        <script type="module" src="UserAuth.js" defer></script>
     </head>
     
     <body id="success-body">
-        <h1 id="success">Welcome, [userDisplayName]!</h1>
-        <a href="index.html" class="button">Back to Login</a><br><br><br>
+        <h1 id="greeting">Welcome, user!</h1>
+        <a href="login.html">Back to Login</a><br><br><br>
         
         <p>To delete your account, type your username in the field below and click "Delete Account."<br>WARNING: This cannot be undone!</p>
         <label for="delete-username">Username:</label>
         <input type="text" id="delete-username" name="delete-username"><br>
-        <p class="button" id="delete-button">Delete Account</p>
+        <p id="delete-button">Delete Account</p>
     </body>
 </html>
