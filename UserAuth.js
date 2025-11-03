@@ -1,3 +1,5 @@
+import "./DataMangement.js";
+
 //Button elements
 var loginButton = document.getElementById("login-button");
 var signupButton = document.getElementById("signup-button");
@@ -10,6 +12,9 @@ var displayName = document.getElementById("display-name");
 var birthday = document.getElementById("birthday");
 var deleteUsername = document.getElementById("delete-username");
 
+//text
+var notifyUserText = document.getElementById("textFieldMessage");
+
 //Array for User objects
 const users = [];
 
@@ -20,7 +25,7 @@ function User(username, displayName, birthday) {
     this.birthday = birthday;
     this.toString = function() {
         return displayName + " (" + username + ")";
-    }
+    };
 }
 
 //Adds User object to array
@@ -29,6 +34,7 @@ var addUser = function(name, displayName, birthday) {
         users.push(new User(name, displayName, birthday));
     } else {
         alert("Username is already taken, please pick another.");
+        notifyUserText.textContent = "Username is already taken, please pick another.";
     }
 };
 
@@ -45,6 +51,12 @@ var isDuplicate = function(testName) {
             }
         }
     }
+};
+
+//Sets the current user in local storage and loads their data accordingly
+var fetchUserData = function() {
+    setCurrentUser(username.value);
+    loadData("DS");
 };
 
 //Removes user from array if their username is in it
@@ -80,7 +92,7 @@ window.onload = function() {
     }
 
     if (loginButton != null) {
-        loginButton.addEventListener("click", function() {fetchUserData(username.value);});
+        loginButton.addEventListener("click", fetchUserData);
     }
 
     if (deleteButton != null) {
