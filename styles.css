@@ -11,8 +11,8 @@
     border-radius: 25px;
 }
 
-#headerLogin img{      
-    background: black;
+#aloBanner{      
+    background: white;
     border-radius: 25px;
     border-color: black;
     border-style: solid;
@@ -130,7 +130,9 @@
     border-style: solid;
 }
 
-
+.button {
+    text-decoration: none;
+}
 
 footer{
     display: grid;

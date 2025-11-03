@@ -1,3 +1,5 @@
+import "./DataMangement.js";
+
 //Button elements
 var loginButton = document.getElementById("login-button");
 var signupButton = document.getElementById("signup-button");
@@ -51,6 +53,12 @@ var isDuplicate = function(testName) {
     }
 };
 
+//Sets the current user in local storage and loads their data accordingly
+var fetchUserData = function() {
+    setCurrentUser(username.value);
+    loadData("DS");
+};
+
 //Removes user from array if their username is in it
 //TO-DO: Delete user data too
 var deleteUser = function(username) {
@@ -84,7 +92,7 @@ window.onload = function() {
     }
 
     if (loginButton != null) {
-        loginButton.addEventListener("click", function() {fetchUserData(username.value);});
+        loginButton.addEventListener("click", fetchUserData);
     }
 
     if (deleteButton != null) {
