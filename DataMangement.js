@@ -82,17 +82,17 @@ export function loadData(type){
                 (console.log("Error: Invalid Challenge Number"));
             }
         }else if(type == "CT"){
-            return(LocalStorage.getItem(user + ":CompletedTasks"));
+            return(localStorage.getItem(user + ":CompletedTasks"));
         }else if(type == "LO"){
-            return(LocalStorage.getItem(user + ":LastOnline"));
+            return(localStorage.getItem(user + ":LastOnline"));
         }else if(type == "PS"){
-            return(LocalStorage.getItem(user + ":PlantScore"));
+            return(localStorage.getItem(user + ":PlantScore"));
         }else if(type == "DS"){
-            return(LocalStorage.getItem(user + ":DisplayName"));
+            return(localStorage.getItem(user + ":DisplayName"));
         }else if(type == "BD"){
-            return(LocalStorage.getItem(user + ":BirthDay"));
+            return(localStorage.getItem(user + ":BirthDay"));
         }else if(type == "BI"){
-            return(LocalStorage.getItem(user + ":BIo"));
+            return(localStorage.getItem(user + ":BIo"));
         }else if(type == "HC"){
             return(localStorage.getItem(user + "HighestChallenge"));
         }else if(type == "HA"){

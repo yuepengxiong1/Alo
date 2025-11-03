@@ -1,7 +1,7 @@
 import {setCurrentUser} from "./DataManagement.js";
 import {saveData} from "./DataManagement.js";
 import {loadData} from "./DataManagement.js";
-import {removeEntry} from "./DataManagement.js";
+import {deleteUser} from "./DataManagement.js";
 
 //Button elements
 var loginButton = document.getElementById("login-button");
@@ -77,8 +77,7 @@ var fetchUserData = function(username) {
 };
 
 //Removes user from array if their username is in it
-//TO-DO: Delete user data too
-var deleteUser = function(username) {
+var toDeleteUser = function(username) {
     console.log("deleteUser called.");
     var index = getUserIndex(username);
      if (index != -1) {
@@ -116,7 +115,7 @@ window.onload = function() {
     }
 
     if (deleteButton != null && greeting != null) {
-        deleteButton.addEventListener("click", function() {deleteUser(deleteUsername.value);});
+        deleteButton.addEventListener("click", function() {toDeleteUser(deleteUsername.value);});
         greeting.textContent = "Welcome, " + loadData("DS") + "!"
     }
 };
