@@ -1,6 +1,3 @@
-<<<<<<< Updated upstream
-import "./DataMangement.js";
-=======
 //------------------------DATA MANAGEMENT-----------------//
 
 //LAST UPDATED : 11/1/2025 9:58PM
@@ -151,7 +148,6 @@ function deleteUser(){
 }
 
 //---------------------USER AUTH STARTS HERE-----------------------//
->>>>>>> Stashed changes
 
 //Button elements
 var loginButton = document.getElementById("login-button");
@@ -202,42 +198,6 @@ var fetchUserData = function(username) {
     }
 };
 
-<<<<<<< Updated upstream
-//Sets the current user in local storage and loads their data accordingly
-var fetchUserData = function() {
-    setCurrentUser(username.value);
-    loadData("DS");
-};
-
-//Removes user from array if their username is in it
-//TO-DO: Delete user data too
-var deleteUser = function(username) {
-    var index = getUserIndex(username);
-     if (index != -1) {
-        var confirmed = window.confirm("Are you sure you want to delete your account?");
-        if (confirmed) {
-            users.splice(index, 1);
-        }
-    } else {
-        alert("User not found. Try another username.");
-    }
-};
-
-//Gets the index of a User object in the array by the username
-var getUserIndex = function(targetUsername) {
-    var index = -1;
-    for (var i=0; i<users.length; i++) {
-        if (users[i].username == targetUsername) {
-            index=i;
-            break;
-        }
-    }
-    return index;
-};
-
-//Once the page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons (if they are loaded)
-window.onload = function() {
-=======
 //Logs user out
 var logOut = function() {
     setCurrentUser(null);
@@ -255,17 +215,12 @@ var toDeleteUser = function() {
 
 //Once a page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons if they are loaded on the page in question
 window.onload = function() {    
->>>>>>> Stashed changes
     if (signupButton != null) {
         signupButton.addEventListener("click", signUp);
     }
 
     if (loginButton != null) {
-<<<<<<< Updated upstream
-        loginButton.addEventListener("click", fetchUserData);
-=======
         loginButton.addEventListener("click", function() {fetchUserData(username.value);});
->>>>>>> Stashed changes
     }
 
     if (logoutButton != null) {
