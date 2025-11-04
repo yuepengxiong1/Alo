@@ -140,8 +140,7 @@ footer{
     height: 20vh;
     background: white;
     border-top: solid black;
-<<<<<<< Updated upstream
-=======
+
 }
 /*-----------------------------signup.html-----------------*/
 #signUpBody{
@@ -326,5 +325,5 @@ footer{
     height: 20vh;
     background: white;
     border-top: solid black;
->>>>>>> Stashed changes
+    font-size: large;
 }
