@@ -1,4 +1,4 @@
-
+/*--------------------login.html---------------------*/
 #headerLogin{
     width: 75vw;          
     height: inherit;         
@@ -32,13 +32,6 @@
     background: white;
 }
 
-#signUpBody{
-    display: grid;
-    place-items: center;
-    height: 65vh;
-    background: white;
-}
-
 #loginBox{
     display: grid;
     gap: 10px;
@@ -52,35 +45,10 @@
     
 }
 
-#signUpBox{
-    display: grid;
-    gap: 10px;
-    padding: 10px;
-    height: 50vh;
-    width: 50vw;
-    background: grey;
-    place-items: center;
-    border-style: solid;
-    border-radius: 5px;
-    
-}
-
-
 #loginBox form{
     background-color: transparent;
     display:grid;
     height: 25vh;
-    justify-content: center;
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow: hidden;
-
-}
-
-#signUpBox form{
-    background-color: transparent;
-    display:grid;
-    height: 30vh;
     justify-content: center;
     box-sizing: border-box;
     max-width: 100%;
@@ -100,15 +68,6 @@
     font-size: large;
     height: 50%;
 }
-
-#signUpBox input{
-    background-color: white;
-    border-radius: 20px;
-    text-align: center;
-    font-size: large;
-    height: 50%;
-}
-
 
 #loginBoxFormButtonContainer {
     background-color: transparent;
@@ -130,12 +89,167 @@
     border-style: solid;
 }
 
-
-
-footer{
+#loginFooter{
     display: grid;
     place-items: center;
     height: 20vh;
     background: white;
     border-top: solid black;
 }
+/*-----------------------------signup.html-----------------*/
+#signUpBody{
+    display: grid;
+    place-items: center;
+    height: 65vh;
+    background: white;
+}
+#signUpBox{
+    display: grid;
+    gap: 10px;
+    padding: 10px;
+    height: 50vh;
+    width: 50vw;
+    background: grey;
+    place-items: center;
+    border-style: solid;
+    border-radius: 5px;
+    
+}
+#signUpBox form{
+    background-color: transparent;
+    display:grid;
+    height: 30vh;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+
+}
+#signUpBox input{
+    background-color: white;
+    border-radius: 20px;
+    text-align: center;
+    font-size: large;
+    height: 50%;
+}
+
+/*-------------------main.html-------------------------*/
+#wrapperLoggedIn{
+    border-bottom: solid;
+    border-color: black;
+    justify-content: center;
+    place-items: center;
+}
+#mainContainer{
+    background-color: aquamarine;
+    display: grid;
+    height: 65vh;
+
+}
+
+/* === GRID LAYOUT === */
+#main-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 sections horizontally */
+  gap: 20px;
+  height: 40vh;
+  margin-bottom: 30px;
+}
+
+/* Each "row" acts like a column visually */
+.row {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* === LEFT BOX (INFO) === */
+.info-box label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.task-list {
+  background: #e8f0ff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  max-height: 50%;
+  overflow-y: auto;
+}
+
+/* === MIDDLE BOX (IMAGE) === */
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* === RIGHT BOX (CHALLENGES) === */
+.completed-box h3 {
+  margin-top: 0;
+}
+
+.completed-box ul {
+  padding-left: 20px;
+}
+
+/* === PROGRESS SECTION === */
+.progress-section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.progress-container {
+  width: 80%;
+  height: 20px;
+  background: #ddd;
+  border-radius: 10px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 50%; /* Change dynamically for real progress */
+  height: 100%;
+  background: #4caf50;
+}
+
+/* === OBJECT LIST SECTION === */
+.object-list {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    align-items: center;
+    justify-content: center;
+}
+
+.object-list ul {
+  display: flex;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+}
+
+.object-list li {
+  background: #e0f7fa;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.object-list li:hover {
+  background: #b2ebf2;
+}
+
+
+
+/*------------------Globally Used----------------------*/
