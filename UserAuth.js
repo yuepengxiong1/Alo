@@ -1,17 +1,19 @@
+//------------------------DATA MANAGEMENT-----------------//
+
 //LAST UPDATED : 11/1/2025 9:58PM
 
 //Use in login/logoff, for login set the username value to the needed user. For logoff, set it to null (might be able to alternatively leave it empty)
 function setCurrentUser(username){
     if(username == null){
-        localStore.removeItem("CurrentUser");
+        localStorage.removeItem("CurrentUser");
     }else{
         localStorage.setItem("CurrentUser", username);
     }
 }
 
 //Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), FT = (F)inished (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography
-function saveData(type , data){
-    let user = localStorage.getItem(CurrentUser);
+function saveData(type, data){
+    let user = localStorage.getItem("CurrentUser");
     if(user != null){
         if(type.charAt(0)=="C"){
             let temp = "";
@@ -37,17 +39,17 @@ function saveData(type , data){
                 console.log("Error: Invalid Challenge Number");
             }
         }else if(type == "FT"){
-            LocalStorage.setItem(user + ":FinishedTasks", localStorage.getItem(user + ":CompletedTasks") + data);
+            localStorage.setItem(user + ":FinishedTasks", localStorage.getItem(user + ":CompletedTasks") + data);
         }else if(type == "LO"){
-            LocalStorage.setItem(user + ":LastOnline", data);
+            localStorage.setItem(user + ":LastOnline", data);
         }else if(type == "PS"){
-            LocalStorage.setItem(user + ":PlantScore", data);
+            localStorage.setItem(user + ":PlantScore", data);
         }else if(type == "DS"){
-            LocalStorage.setItem(user + ":DisplayName", data);
+            localStorage.setItem(user + ":DisplayName", data);
         }else if(type == "BD"){
-            LocalStorage.setItem(user + ":BirthDay", data);
+            localStorage.setItem(user + ":BirthDay", data);
         }else if(type == "BI"){
-            LocalStorage.setItem(user + ":BIo", data);
+            localStorage.setItem(user + ":BIo", data);
         }else{
             console.log("Error: Invalid Data Type");
         }
@@ -58,7 +60,7 @@ function saveData(type , data){
 
 //Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), FT = (F)inished (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
 function loadData(type){  
-    let user = localStorage.getItem(CurrentUser);
+    let user = localStorage.getItem("CurrentUser");
     if(user != null){
         if(type.charAt(0)=="C"){
             let temp = "";
@@ -82,17 +84,17 @@ function loadData(type){
                 (console.log("Error: Invalid Challenge Number"));
             }
         }else if(type == "CT"){
-            return(LocalStorage.getItem(user + ":CompletedTasks"));
+            return(localStorage.getItem(user + ":CompletedTasks"));
         }else if(type == "LO"){
-            return(LocalStorage.getItem(user + ":LastOnline"));
+            return(localStorage.getItem(user + ":LastOnline"));
         }else if(type == "PS"){
-            return(LocalStorage.getItem(user + ":PlantScore"));
+            return(localStorage.getItem(user + ":PlantScore"));
         }else if(type == "DS"){
-            return(LocalStorage.getItem(user + ":DisplayName"));
+            return(localStorage.getItem(user + ":DisplayName"));
         }else if(type == "BD"){
-            return(LocalStorage.getItem(user + ":BirthDay"));
+            return(localStorage.getItem(user + ":BirthDay"));
         }else if(type == "BI"){
-            return(LocalStorage.getItem(user + ":BIo"));
+            return(localStorage.getItem(user + ":BIo"));
         }else if(type == "HC"){
             return(localStorage.getItem(user + "HighestChallenge"));
         }else if(type == "HA"){
@@ -118,7 +120,7 @@ function removeEntry(list , number){
         }
         
         localStorage.removeItem(localStorage.getItem("CurrentUser") + ":" + listType + number);
-        for(int i = number+1 ; i <localStorage.getItem(user + "Highest" + listType) ; i++){
+        for(var i = number+1; i <localStorage.getItem(user + "Highest" + listType) ; i++){
             localStorage.setItem(user + ":" + listType + (i-1), localStorage.getItem(user + ":" + listType + i));
         }
         localStorage.removeItem(localStorage.getItem("CurrentUser" + ":" + listType + localStorage.getItem(user + "Highest" + listType)));
@@ -127,7 +129,7 @@ function removeEntry(list , number){
 }
 
 function deleteUser(){
-    setCurrentUser(null);
+    let user = localStorage.getItem("CurrentUser");
     localStorage.removeItem(user + ":CompletedTasks");
     localStorage.removeItem(user + ":LastOnline");
     localStorage.removeItem(user + ":PlantScore");
@@ -142,4 +144,91 @@ function deleteUser(){
     }
     localStorage.removeItem(user + "HighestChallenge");
     localStorage.removeItem(user + "HighestAccepted");
+    setCurrentUser(null);
 }
+
+//---------------------USER AUTH STARTS HERE-----------------------//
+
+//Button elements
+var loginButton = document.getElementById("login-button");
+var signupButton = document.getElementById("signup-button");
+var logoutButton = document.getElementById("logout-button");
+var deleteButton = document.getElementById("delete-button");
+
+//Text input fields
+var username = document.getElementById("usernameTextField");
+var newUser = document.getElementById("signup-username");
+var displayName = document.getElementById("display-name");
+var birthday = document.getElementById("birthday");
+var deleteUsername = document.getElementById("delete-username");
+
+//Miscellaneous
+var greeting = document.getElementById("greeting");
+var duplicate = false;
+
+//Combined function to be called on button press
+var signUp = function() {
+    duplicate = false;
+    addUser(newUser.value, displayName.value, birthday.value);
+    if (duplicate == false) {
+        fetchUserData(newUser.value);
+    }
+};
+
+//Saves user data from text entries
+var addUser = function(name, displayName, birthday) {
+    setCurrentUser(name);
+    if (loadData("DS") == undefined) {
+        saveData("DS", displayName);
+        saveData("BD", birthday);
+    } else {
+        duplicate = true;
+        alert("Username is already taken, please pick another.");
+    }
+};
+
+//Sets the current user in local storage and loads their data accordingly
+var fetchUserData = function(username) {
+    setCurrentUser(username);
+    if (loadData("DS") != null) {
+        window.location.href = "./main.html";
+    } else {
+        setCurrentUser(null);
+        alert("User does not exist. Sign up or try a different username.");
+    }
+};
+
+//Logs user out
+var logOut = function() {
+    setCurrentUser(null);
+    window.location.href = "./login.html";
+};
+
+//Removes user from local storage if they exist
+var toDeleteUser = function() {
+    var confirmed = window.confirm("Are you sure you want to delete your account?");
+    if (confirmed) {
+        deleteUser();
+        window.location.href = "./login.html";
+    }
+};
+
+//Once a page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons if they are loaded on the page in question
+window.onload = function() {    
+    if (signupButton != null) {
+        signupButton.addEventListener("click", signUp);
+    }
+
+    if (loginButton != null) {
+        loginButton.addEventListener("click", function() {fetchUserData(username.value);});
+    }
+
+    if (logoutButton != null) {
+        logoutButton.addEventListener("click", logOut);
+    }
+
+    if (deleteButton != null && greeting != null) {
+        deleteButton.addEventListener("click", function() {toDeleteUser(deleteUsername.value);});
+        greeting.textContent = "Welcome, " + loadData("DS") + "!";
+    }
+};
