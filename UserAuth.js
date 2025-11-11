@@ -189,7 +189,7 @@ function exportCurrentUser(){
     let birthDay = localStorage.getItem(user + ":BirthDay");
     let bio = localStorage.getItem(user + "BIo");
     
-    dataString += (finishedTasks + "|" + lastOnline + "|" + plantScore + "|" + displayName + "|" + birthDay + "|" + bio);
+    dataString += (finishedTasks + "|" + lastOnline + "|" + plantScore + "|" + displayName + "|" + birthDay + "|" + bio + "|");
     
     return(dataString);
 }
@@ -208,7 +208,8 @@ function importUser(dataString){
     
     let index = 0;
     
-    while(dataString.charAt(index) != '|'){
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         username += dataString.charAt(index);
         index++;
     }
@@ -216,7 +217,7 @@ function importUser(dataString){
     localStorage.setItem(username, true);
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         highestAvailable += dataString.charAt(index);
         index++;
     }
@@ -224,12 +225,13 @@ function importUser(dataString){
     
     
     if(highestAvailable == "null"){
-        highestAvailable = 1;
+        highestAvailable = 0;
     }
+    
     
     for( i = 1; i <= parseInt(highestAvailable, 10); i++ ){
         let temp = "";
-        while(dataString.charAt(index) != '|'){
+        while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);
         }
         index++;
@@ -237,20 +239,20 @@ function importUser(dataString){
     }
     
     
-    while(dataString.charAt(index) != '|'){
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         highestChallenge += dataString.charAt(index);
         index++;
     }
     
     if(highestChallenge == "null"){
-        highestChallenge = 1;
+        highestChallenge = 0;
     }
     
     index++;
     localStorage.setItem(username + "highestAccepted", highestChallenge);
     for( i = 1; i <= parseInt(highestChallenge, 10); i++ ){
         let temp = "";
-        while(dataString.charAt(index) != '|'){
+        while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);
         }
         index++;
@@ -266,40 +268,45 @@ function importUser(dataString){
     localStorage.setItem(username+ ":FinishedTasks", finishedTasks);
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         lastOnline += dataString.charAt(index);
         index++;
     }
     localStorage.setItem(username + ":LastOnline", lastOnline);
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         plantScore += dataString.charAt(index);
         index++;
     }
     localStorage.setItem(username + ":PlantScore", plantScore);
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         displayName += dataString.charAt(index);
         index++;
     }
     localStorage.setItem(username + ":DisplayName", displayName);
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         birthDay += dataString.charAt(index);
         index++;
     }
     localStorage.setItem(username + ":BirthDay", birthDay);
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         bio += dataString.charAt(index);
         index++;
     }
     localStorage.setItem(username + ":BIo", bio);
     index++;
+    
 }
 
 //---------------------USER AUTH STARTS HERE-----------------------//
