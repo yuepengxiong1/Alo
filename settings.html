@@ -1,28 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings</title>
+    
     <link rel="stylesheet" href="Global.css">
-    <link rel="stylesheet" href="stylesaa.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="stylesaa.css">
 </head>
 <body>
-     <div id="wrapperLoggedIn">
-            <div id="headerLoggedIn">
-                <img src="images/aloBanner.png" id="aloBanner">
-            </div>
+        <!-- Header Section -->
+    <header id="wrapperLoggedIn">
+        <div id="headerLoggedIn">
+            <img src="images/aloBanner.png" id="aloBanner" alt="Alo Banner">
         </div>
-        
-    <div class="nav-bar">
-        <a href="profile.html" class="nav-item">Profile</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
         <a href="main.html" class="nav-item">Main</a>
-        <a href="logout.html" class="nav-item">Log Out</a>
-    </div>
-    <!-- main content -->
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a href="flights.html" class="nav-item">Flights</a>
+        <a href="#" class="nav-item" id="logout-button">Log Out</a>
+    </nav>
+
     <div class="container">
-        <!-- difficulty mode section -->
         <div class="settings-section">
             <h2 class="section-title">Difficulty Mode</h2>
             <div class="section-content">
@@ -35,12 +39,17 @@
             </div>
         </div>
 
-        <!-- visuals section -->
+
         <div class="settings-section">
             <h2 class="section-title">Visuals</h2>
             <div class="section-content">
                 <div class="visuals-grid">
-                    <button class="btn btn-secondary">High Contrast</button>
+                    <div class="toggle-container">
+                        <span>High Contrast</span>
+                        <div class="toggle-switch" id="high-contrast-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
                     <button class="btn btn-secondary">Font</button>
                     
                     <div class="toggle-container">
@@ -51,30 +60,40 @@
                     </div>
                     
                     <button class="btn btn-secondary">Font Color</button>
-                    <button class="btn btn-secondary">Font Size</button>
-                    <button class="btn btn-secondary">Reset to Default</button>
+                    
+                    <div class="font-size-container">
+                        <label for="font-size-select">Font Size</label>
+                        <select id="font-size-select" class="font-size-select">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="reset-btn">Reset to Default</button>
                 </div>
             </div>
         </div>
 
-        <!-- sser management section -->
         <div class="settings-section">
             <h2 class="section-title">User Management</h2>
             <div class="section-content">
                 <div class="user-management-buttons">
-                    <button class="btn btn-primary">Import</button>
-                    <button class="btn btn-primary">Export</button>
-                    <button class="btn btn-primary">Delete User</button>
+                    <button class="btn btn-primary" id="export-button">Export Data</button>
+                    <button class="btn btn-primary" id="delete-button">Delete User</button>
                 </div>
             </div>
         </div>
 
-        <!-- save settings button -->
         <div class="save-settings-container">
-            <button class="btn btn-save">Save Settings</button>
+            <a href="profile.html" class="btn btn-save" style="text-decoration: none;">Go to Profile Page</a>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="UserAuth.js"></script>
+    <script src="siteSettings.js"></script>
+    <script>
+        
+    </script>
 </body>
 </html>

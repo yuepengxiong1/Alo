@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Flights</title>
+</head>
+<body>
+    <div id="wrapperLoggedIn">
+        <div id="headerLoggedIn">
+            <img src="images/aloBanner.png" id="aloBanner" alt="Alo banner" />
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <a href="main.html" class="nav-item" aria-current="page">Main</a>
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a href="settings.html" class="nav-item">Settings</a>
+        <a class="nav-item" id="logout-button">Log Out</a>
+    </div>
+
+    <main class="flightLayout" id="flight-layout">
+        <aside class="flightFilters" id="flight-filters">
+            <div class="flightFilterGroup" id="flight-filter-airlines">
+                <h3 class="flightFilterTitle">Airlines</h3>
+                <label class="flightFilterOption"><input type="checkbox" value="DL" /> Gamma</label>
+                <label class="flightFilterOption"><input type="checkbox" value="AA" /> UnitedStatesan</label>
+                <label class="flightFilterOption"><input type="checkbox" value="UA" /> Divided</label>
+                <label class="flightFilterOption"><input type="checkbox" value="SW" /> Northeast</label>
+            </div>
+
+            <div class="flightFilterGroup" id="flight-filter-stops">
+                <h3 class="flightFilterTitle">Stops</h3>
+                <label class="flightFilterOption"><input type="radio" name="stops" value="nonstop" /> Nonstop</label>
+                <label class="flightFilterOption"><input type="radio" name="stops" value="1" /> 1 stop</label>
+                <label class="flightFilterOption"><input type="radio" name="stops" value="2plus" /> 2+ stops</label>
+            </div>
+
+            <div class="flightFilterGroup" id="flight-filter-times">
+                <h3 class="flightFilterTitle">Departure Time</h3>
+                <label class="flightFilterOption"><input type="checkbox" value="morning" /> Morning</label>
+                <label class="flightFilterOption"><input type="checkbox" value="afternoon" /> Afternoon</label>
+                <label class="flightFilterOption"><input type="checkbox" value="evening" /> Evening</label>
+                <label class="flightFilterOption"><input type="checkbox" value="night" /> Night</label>
+            </div>
+
+            <div class="flightFilterGroup" id="flight-filter-price">
+                <h3 class="flightFilterTitle">Max Price</h3>
+                <input type="range" min="50" max="2000" value="600" step="10" class="flightFilterRange" id="flight-filter-price-range" style="width: 100%; max-width: 100%; box-sizing: border-box;" />
+                <div class="flightFilterRangeValue" id="flight-filter-price-value">$600</div>
+            </div>
+        </aside>
+
+        <section class="flightList" id="flight-list">
+            <!-- Example flight card (copy and increment the ids like flight-2, flight-3 when generating with JS) -->
+            <div class="flightCard" id="flight-1">
+                <!-- Left: provider and A -> B tags -->
+                <div class="flightCardLeft">
+                    <div class="flightProvider" id="flight-1-provider">Delta Air Lines</div>
+                    <div class="flightAirports" id="flight-1-airports">
+                        <span class="flightAirportFrom" id="flight-1-from">JFK</span>
+                        <span class="flightArrow" aria-hidden="true">→</span>
+                        <span class="flightAirportTo" id="flight-1-to">LAX</span>
+                    </div>
+                </div>
+
+                <!-- Middle: route with layovers (line A —— • —— • —— B) -->
+                <div class="flightCardCenter">
+                    <div class="flightRoute" id="flight-1-route" aria-label="Route with layovers">
+                        <div class="flightRouteRow">
+                            <span class="flightRouteLabel flightRouteLabelFrom" id="flight-1-route-from">JFK</span>
+                            <div class="flightRouteTrack" id="flight-1-track">
+                                <!-- Add/remove stops as needed; space is distributed evenly -->
+                                <span class="flightStop" id="flight-1-stop-1" title="DEN" data-code="DEN"></span>
+                                <span class="flightStop" id="flight-1-stop-2" title="PHX" data-code="PHX"></span>
+                                <span class="flightStop" id="flight-1-stop-3" title="PHX" data-code="PHX"></span>
+                                <span class="flightStop" id="flight-1-stop-4" title="PHX" data-code="PHX"></span>
+                                <span class="flightStop" id="flight-1-stop-5" title="PHX" data-code="PHX"></span>
+                            </div>
+                            <span class="flightRouteLabel flightRouteLabelTo" id="flight-1-route-to">LAX</span>
+                        </div>
+                        <div class="flightRouteStops" id="flight-1-stops">
+                            <span class="flightStopCode" id="flight-1-stop-code-1">DEN</span>
+                            <span class="flightStopCode" id="flight-1-stop-code-2">PHX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: price and carbon emissions -->
+                <div class="flightCardRight">
+                    <div class="flightPrice" id="flight-1-price">$329</div>
+                    <div class="flightEmissions" id="flight-1-emissions">142 kg CO2e</div>
+                    <button class="flightSelectBtn" id="flight-1-select">Select</button>
+                </div>
+            </div>
+
+            <!-- Template for JS cloning -->
+            <template id="flight-card-template">
+                <div class="flightCard">
+                    <div class="flightCardLeft">
+                        <div class="flightProvider"></div>
+                        <div class="flightAirports">
+                            <span class="flightAirportFrom"></span>
+                            <span class="flightArrow" aria-hidden="true">→</span>
+                            <span class="flightAirportTo"></span>
+                        </div>
+                    </div>
+                    <div class="flightCardCenter">
+                        <div class="flightRoute">
+                            <div class="flightRouteRow">
+                                <span class="flightRouteLabel flightRouteLabelFrom"></span>
+                                <div class="flightRouteTrack"></div>
+                                <span class="flightRouteLabel flightRouteLabelTo"></span>
+                            </div>
+                            <div class="flightRouteStops"></div>
+                        </div>
+                    </div>
+                    <div class="flightCardRight">
+                        <div class="flightPrice"></div>
+                        <div class="flightEmissions"></div>
+                        <button class="flightSelectBtn">Select</button>
+                    </div>
+                </div>
+            </template>
+        </section>
+    </main>
+</body>
+</html>
+

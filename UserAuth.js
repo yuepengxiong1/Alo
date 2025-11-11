@@ -8,6 +8,7 @@ function setCurrentUser(username){
         localStorage.removeItem("CurrentUser");
     }else{
         localStorage.setItem("CurrentUser", username);
+        localStorage.setItem(username, true);
     }
 }
 
@@ -144,7 +145,168 @@ function deleteUser(){
     }
     localStorage.removeItem(user + "HighestChallenge");
     localStorage.removeItem(user + "HighestAccepted");
+    localStorage.removeItem(user);
     setCurrentUser(null);
+}
+
+//returns true if the user exists, false otherwise. <Note: this function is case sensitive, so abc123 != ABC123>
+function checkUser(checkName){
+    if(localStorage.getItem(checkUser) == true){
+        return(true);
+    }else if(localStorage.getItem(checkUser) != null){
+        console.log("Warning: Potential Issue With Data Storage; Proceed With Caution");
+        return(true);
+    }else{
+        return(false);
+    }
+}
+
+//Outputs the current user's data as a string to be saved externally <Note: bad things may happen if attempting to run without an active user> 
+function exportCurrentUser(){
+    let dataString = "";
+    let user = localStorage.getItem("CurrentUser");
+    let highestChallenge = localStorage.getItem(user + "HighestChallenge");
+    let highestAccepted = localStorage.getItem(user + "HighestAccepted");
+    
+    dataString = user + "|" + highestChallenge + "|";
+    
+    for( i = 1; i <= highestChallenge; i++){
+        let temp = localStorage.getItem(user + ":HighestChallenge" + i);
+        dataString += (temp + "|");
+    }
+    
+    dataString += (highestAccepted + "|");
+    
+    for( i = 1; i <= highestAccepted; i++){
+        let temp = localStorage.getItem(user + ":HighestAccepted" + i);
+        dataString += (temp + "|");
+    }
+    
+    let finishedTasks = localStorage.getItem(user + ":FinishedTasks");
+    let lastOnline = localStorage.getItem(user + ":LastOnline");
+    let plantScore = localStorage.getItem(user + ":PlantScore");
+    let displayName = localStorage.getItem(user + ":DisplayName");
+    let birthDay = localStorage.getItem(user + ":BirthDay");
+    let bio = localStorage.getItem(user + "BIo");
+    
+    dataString += (finishedTasks + "|" + lastOnline + "|" + plantScore + "|" + displayName + "|" + birthDay + "|" + bio + "|");
+    
+    return(dataString);
+}
+
+//Creates or overwrites user data based on the inputted string <Note: a warning to the user is recommended about the potential of overwritten data>
+function importUser(dataString){
+    let username = "";
+    let highestChallenge = "";
+    let highestAvailable = "";
+    let finishedTasks = "";
+    let lastOnline = "";
+    let plantScore = "";
+    let displayName = "";
+    let birthDay = "";
+    let bio = "";
+    
+    let index = 0;
+    
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        username += dataString.charAt(index);
+        index++;
+    }
+    
+    localStorage.setItem(username, true);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        highestAvailable += dataString.charAt(index);
+        index++;
+    }
+    index++;
+    
+    
+    if(highestAvailable == "null"){
+        highestAvailable = 0;
+    }
+    
+    
+    for( i = 1; i <= parseInt(highestAvailable, 10); i++ ){
+        let temp = "";
+        while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+            temp += dataString.charAt(index);
+        }
+        index++;
+        localStorage.setItem(username + ":Challenge" + i, temp);
+    }
+    
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        highestChallenge += dataString.charAt(index);
+        index++;
+    }
+    
+    if(highestChallenge == "null"){
+        highestChallenge = 0;
+    }
+    
+    index++;
+    localStorage.setItem(username + "highestAccepted", highestChallenge);
+    for( i = 1; i <= parseInt(highestChallenge, 10); i++ ){
+        let temp = "";
+        while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+            temp += dataString.charAt(index);
+        }
+        index++;
+        localStorage.setItem(username + ":Accepted" + i, temp);
+    }
+    
+    index++;
+    
+    while(dataString.charAt(index) != '|'){
+        finishedTasks += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username+ ":FinishedTasks", finishedTasks);
+    index++;
+    
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        lastOnline += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":LastOnline", lastOnline);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        plantScore += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":PlantScore", plantScore);
+    index++;
+    
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        displayName += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":DisplayName", displayName);
+    index++;
+    
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        birthDay += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":BirthDay", birthDay);
+    index++;
+    
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        bio += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":BIo", bio);
+    index++;
+    
 }
 
 //---------------------USER AUTH STARTS HERE-----------------------//
@@ -154,16 +316,16 @@ var loginButton = document.getElementById("login-button");
 var signupButton = document.getElementById("signup-button");
 var logoutButton = document.getElementById("logout-button");
 var deleteButton = document.getElementById("delete-button");
+var importButton = document.getElementById("import-button");
+var exportButton = document.getElementById("export-button");
 
 //Text input fields
 var username = document.getElementById("usernameTextField");
 var newUser = document.getElementById("signup-username");
 var displayName = document.getElementById("display-name");
 var birthday = document.getElementById("birthday");
-var deleteUsername = document.getElementById("delete-username");
 
 //Miscellaneous
-var greeting = document.getElementById("greeting");
 var duplicate = false;
 
 //Combined function to be called on button press
@@ -205,7 +367,7 @@ var logOut = function() {
 };
 
 //Removes user from local storage if they exist
-var toDeleteUser = function() {
+var deleteCurrentUser = function() {
     var confirmed = window.confirm("Are you sure you want to delete your account?");
     if (confirmed) {
         deleteUser();
@@ -213,8 +375,17 @@ var toDeleteUser = function() {
     }
 };
 
+var importPopup = function(){
+    let importData = window.prompt("Please enter a valid user data string:", "");
+    importUser(importData);
+};
+
+var exportPopup = function(){
+    window.alert(exportCurrentUser());
+};
+
 //Once a page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons if they are loaded on the page in question
-window.onload = function() {    
+window.onload = function() {
     if (signupButton != null) {
         signupButton.addEventListener("click", signUp);
     }
@@ -227,8 +398,14 @@ window.onload = function() {
         logoutButton.addEventListener("click", logOut);
     }
 
-    if (deleteButton != null && greeting != null) {
-        deleteButton.addEventListener("click", function() {toDeleteUser(deleteUsername.value);});
-        greeting.textContent = "Welcome, " + loadData("DS") + "!";
+    if (deleteButton != null) {
+        deleteButton.addEventListener("click", deleteCurrentUser);
+    }
+    
+    if (importButton != null){
+        importButton.addEventListener("click", importPopup);
+    }
+    if (exportButton != null){
+        exportButton.addEventListener("click", exportPopup);
     }
 };
