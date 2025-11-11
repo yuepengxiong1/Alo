@@ -8,6 +8,24 @@
         <script type="text/javascript" src="UserAuth.js" defer></script>
     </head>
     <body>
+        <script>
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+        }
+
+        const savedContrast = localStorage.getItem('highContrast');
+        if (savedContrast === 'true') {
+            htmlElement.setAttribute('data-contrast', 'high');
+        }
+
+        const savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            htmlElement.setAttribute('data-font-size', savedFontSize);
+        }
+    </script>
         <div id="wrapperLoggedIn">
             <div id="headerLoggedIn">
                 <img src="images/aloBanner.png" id="aloBanner">
@@ -16,7 +34,7 @@
         
     <div class="nav-bar">
         <a href="profile.html" class="nav-item">Profile</a>
-        <a href="settings.html" class="nav-item">Settings</a>
+        <a href="index.html" class="nav-item">Settings</a>
         <a class="nav-item" id="logout-button">Log Out</a>
     </div>
         
