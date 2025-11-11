@@ -8,6 +8,24 @@
     <link rel="stylesheet" href="styles.css">
     <script type="text/javascript" src="UserAuth.js" defer></script>
     <script type="text/javascript" src="mainPointsHandler.js" defer></script>
+    <script>
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+        }
+
+        const savedContrast = localStorage.getItem('highContrast');
+        if (savedContrast === 'true') {
+            htmlElement.setAttribute('data-contrast', 'high');
+        }
+
+        const savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            htmlElement.setAttribute('data-font-size', savedFontSize);
+        }
+    </script>
 </head>
 <body>
     <!-- Header Section -->

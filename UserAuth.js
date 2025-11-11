@@ -233,6 +233,7 @@ function importUser(dataString){
         let temp = "";
         while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);
+            index++;
         }
         index++;
         localStorage.setItem(username + ":Challenge" + i, temp);
@@ -254,6 +255,7 @@ function importUser(dataString){
         let temp = "";
         while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);
+            index++;
         }
         index++;
         localStorage.setItem(username + ":Accepted" + i, temp);
@@ -261,7 +263,7 @@ function importUser(dataString){
     
     index++;
     
-    while(dataString.charAt(index) != '|'){
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         finishedTasks += dataString.charAt(index);
         index++;
     }
@@ -377,7 +379,10 @@ var deleteCurrentUser = function() {
 
 var importPopup = function(){
     let importData = window.prompt("Please enter a valid user data string:", "");
-    importUser(importData);
+    if(importData != null){
+        importUser(importData);
+    }
+    
 };
 
 var exportPopup = function(){
