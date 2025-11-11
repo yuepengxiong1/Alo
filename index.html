@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    
+    <link rel="stylesheet" href="Global.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="nav-bar">
+        <a href="main.html" class="nav-item">Main</a>
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a class="nav-item" id="logout-button">Log Out</a>
+    </div>
+    <div class="container">
+        <div class="settings-section">
+            <h2 class="section-title">Difficulty Mode</h2>
+            <div class="section-content">
+                <div class="dropdown-container">
+                    <select id="difficulty-select">
+                        <option value="">select diff</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+
+
+        <div class="settings-section">
+            <h2 class="section-title">Visuals</h2>
+            <div class="section-content">
+                <div class="visuals-grid">
+                    <div class="toggle-container">
+                        <span>High Contrast</span>
+                        <div class="toggle-switch" id="high-contrast-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary">Font</button>
+                    
+                    <div class="toggle-container">
+                        <span>Dark Mode</span>
+                        <div class="toggle-switch" id="dark-mode-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary">Font Color</button>
+                    
+                    <div class="font-size-container">
+                        <label for="font-size-select">Font Size</label>
+                        <select id="font-size-select" class="font-size-select">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="reset-btn">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2 class="section-title">User Management</h2>
+            <div class="section-content">
+                <div class="user-management-buttons">
+                    
+                    <button class="btn btn-primary">Export Data</button>
+                    <button class="btn btn-primary" id="delete-button">Delete User</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="save-settings-container">
+            <a href="profile.html" class="btn btn-save" style="text-decoration: none;">Go to Profile Page</a>
+        </div>
+    </div>
+
+    <script src="UserAuth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

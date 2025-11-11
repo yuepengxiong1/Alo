@@ -1,329 +1,161 @@
-
-#headerLogin{
-    width: 75vw;          
-    height: inherit;         
-    display: flex;        
-    justify-content: center;
-    align-items: center;
-    background: white;
-    color: white;
-    font-size: 2rem;
-    border-radius: 25px;
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
 }
 
-#aloBanner{      
-    background: white;
-    border-radius: 25px;
-    border-color: black;
-    border-style: solid;
-}
-
-#wrapper{
-    display: grid;
-    place-items: center;
-    height: 20vh;
-    background: white;
-}
-
-#loginBody{
-    display: grid;
-    place-items: center;
-    height: 65vh;
-    background: white;
-}
-
-#signUpBody{
-    display: grid;
-    place-items: center;
-    height: 65vh;
-    background: white;
-}
-
-#loginBox{
-    display: grid;
-    gap: 10px;
-    padding: 10px;
-    height: 50vh;
-    width: 50vw;
-    background: grey;
-    place-items: center;
-    border-style: solid;
-    border-radius: 5px;
-    
-}
-
-#signUpBox{
-    display: grid;
-    gap: 10px;
-    padding: 10px;
-    height: 50vh;
-    width: 50vw;
-    background: grey;
-    place-items: center;
-    border-style: solid;
-    border-radius: 5px;
-    
-}
-
-
-#loginBox form{
-    background-color: transparent;
-    display:grid;
-    height: 25vh;
-    justify-content: center;
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow: hidden;
-
-}
-
-#signUpBox form{
-    background-color: transparent;
-    display:grid;
-    height: 30vh;
-    justify-content: center;
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow: hidden;
-
-}
-
-#textFieldMessage{
-    color: red;
-    text-align: center;
-}
-
-#loginBox input{
-    background-color: white;
-    border-radius: 20px;
-    text-align: center;
-    font-size: large;
-    height: 50%;
-}
-
-#signUpBox input{
-    background-color: white;
-    border-radius: 20px;
-    text-align: center;
-    font-size: large;
-    height: 50%;
-}
-
-
-#loginBoxFormButtonContainer {
-    background-color: transparent;
-    align-content: center;
-    display: grid;
-    gap: 10px;
-    padding: 10px;
-    place-items: center
-}
-
-#loginBoxFormButtonContainer a{
-    background-color: beige;
-    border-radius: 20px;
-    width: 10vw;
-    height: 5vh;
-    align-content: center;
-    text-align: center;
-    color: black;
-    border-style: solid;
-}
-
-.button {
-    text-decoration: none;
-}
-
-footer{
-    display: grid;
-    place-items: center;
-    height: 20vh;
-    background: white;
-    border-top: solid black;
-
-}
-/*-----------------------------signup.html-----------------*/
-#signUpBody{
-    display: grid;
-    place-items: center;
-    height: 65vh;
-    background: white;
-}
-#signUpBox{
-    display: grid;
-    gap: 10px;
-    padding: 10px;
-    height: 50vh;
-    width: 50vw;
-    background: grey;
-    place-items: center;
-    border-style: solid;
-    border-radius: 5px;
-    
-}
-#signUpBox form{
-    background-color: transparent;
-    display:grid;
-    height: 30vh;
-    justify-content: center;
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow: hidden;
-
-}
-#signUpBox input{
-    background-color: white;
-    border-radius: 20px;
-    text-align: center;
-    font-size: large;
-    height: 50%;
-}
-
-/*-------------------main.html-------------------------*/
-#wrapperLoggedIn{
-    border-bottom: solid;
-    border-color: black;
-    justify-content: center;
-    place-items: center;
-}
-#mainContainer{
-    background-color: aquamarine;
-    display: grid;
-    height: 65vh;
-
-}
-
-/* === GRID LAYOUT === */
-#main-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 sections horizontally */
-  gap: 20px;
-  height: 40vh;
-  margin-bottom: 30px;
-}
-
-/* Each "row" acts like a column visually */
-.row {
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-/* === LEFT BOX (INFO) === */
-.info-box label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-
-.task-list {
-  background: #e8f0ff;
-  padding: 10px;
-  border-radius: 8px;
-  margin-top: 10px;
-  max-height: 50%;
-  overflow-y: auto;
-}
-
-/* === MIDDLE BOX (IMAGE) === */
-.image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* === RIGHT BOX (CHALLENGES) === */
-.completed-box h3 {
-  margin-top: 0;
-}
-
-.completed-box ul {
-  padding-left: 20px;
-}
-
-/* === PROGRESS SECTION === */
-.progress-section {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  margin-bottom: 30px;
-}
-
-.progress-container {
-  width: 80%;
-  height: 20px;
-  background: #ddd;
-  border-radius: 10px;
-  margin: 0 auto;
-  overflow: hidden;
-}
-
-.progress-bar {
-  width: 50%; /* Change dynamically for real progress */
-  height: 100%;
-  background: #4caf50;
-}
-
-/* === OBJECT LIST SECTION === */
-.object-list {
-    background: white;
+.settings-section {
+    background-color: var(--bg-secondary);
+    border: 2px solid var(--border-color);
     border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px var(--shadow);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section-content {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 1rem;
 }
 
-.object-list ul {
-  display: flex;
-  gap: 15px;
-  list-style: none;
-  padding: 0;
+.dropdown-container {
+    width: 100%;
+    max-width: 300px;
 }
 
-.object-list li {
-  background: #e0f7fa;
-  padding: 10px 15px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
 }
 
-.object-list li:hover {
-  background: #b2ebf2;
+select:focus {
+    outline: none;
+    border-color: var(--accent-green);
 }
 
-.nav-bar {
-  display: flex;
-  justify-content: center;
-  background-color: #f0f0f0;
-  padding: 10px;
-  border-radius: 8px;
-  gap: 20px;
+.btn {
+    padding: 0.75rem 2rem;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px var(--shadow);
 }
 
-.nav-item {
-  text-decoration: none;      /* removes underline */
-  color: black;               /* link color */
-  padding: 8px 16px;
-  border-radius: 6px;
-  transition: background 0.2s, color 0.2s;
+.btn-primary {
+    background-color: var(--accent-green-dark);
+    color: white;
+    border-radius: 0;
 }
 
-.nav-item:hover {
-  background-color: #d0e8ff;
-  color: #0056b3;
+.btn-primary:hover {
+    background-color: var(--accent-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow);
 }
 
-/*------------------Globally Used----------------------*/
-footer{
+.btn-secondary {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+    transform: translateY(-2px);
+}
+
+.visuals-grid {
     display: grid;
-    place-items: center;
-    height: 20vh;
-    background: white;
-    border-top: solid black;
-    font-size: large;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    background-color: var(--border-color);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-switch.active {
+    background-color: var(--accent-green);
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.toggle-switch.active .toggle-slider {
+    transform: translateX(30px);
+}
+
+.user-management-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.save-settings-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.btn-save {
+    background-color: var(--accent-green);
+    color: white;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    border-radius: 0;
+}
+
+.btn-save:hover {
+    background-color: var(--accent-green-light);
+}
+
+@media (max-width: 600px) {
+    .visuals-grid {
+        grid-template-columns: 1fr;
+    }
 }
