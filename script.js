@@ -3,6 +3,7 @@ const darkModeToggle = document.getElementById('dark-mode-toggle');
 const highContrastToggle = document.getElementById('high-contrast-toggle');
 const fontSizeSelect = document.getElementById('font-size-select');
 const htmlElement = document.documentElement;
+const deleteUserBtn = document.getElementById('delete-user-btn');
 
 
 // check for saved dark mode preference
@@ -112,3 +113,16 @@ resetBtn.addEventListener('click', () => {
         resetBtn.style.color = '';
     }, 2000);
 });
+
+var toDeleteUser = function() {
+    var confirmed = window.confirm("Are you sure you want to delete your account?");
+    if (confirmed) {
+        console.log("Confirmed! Redirecting now...");
+        window.location.href = "./login.html";
+    }
+};
+
+
+if (deleteUserBtn) {
+    deleteUserBtn.addEventListener('click', toDeleteUser);
+}
