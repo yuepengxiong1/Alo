@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings</title>
@@ -9,6 +10,11 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="nav-bar">
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a href="main.html" class="nav-item">Settings</a>
+        <a class="nav-item" id="logout-button">Log Out</a>
+    </div>
     <div class="container">
         <div class="settings-section">
             <h2 class="section-title">Difficulty Mode</h2>
@@ -21,6 +27,7 @@
                 <button class="btn btn-primary">Apply</button>
             </div>
         </div>
+
 
         <div class="settings-section">
             <h2 class="section-title">Visuals</h2>
@@ -61,9 +68,9 @@
             <h2 class="section-title">User Management</h2>
             <div class="section-content">
                 <div class="user-management-buttons">
-                    <button class="btn btn-primary">Import</button>
+                    
                     <button class="btn btn-primary">Export</button>
-                    <button class="btn btn-primary">Delete User</button>
+                    <button class="btn btn-primary" id="delete-button">Delete User</button>
                 </div>
             </div>
         </div>
@@ -72,6 +79,7 @@
             <a href="profile.html" class="btn btn-save" style="text-decoration: none;">Go to Profile Page</a>
         </div>
     </div>
+    <script src="UserAuth.js"></script>
 
     <script src="script.js"></script>
 </body>
