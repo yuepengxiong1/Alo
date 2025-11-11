@@ -160,10 +160,8 @@ var username = document.getElementById("usernameTextField");
 var newUser = document.getElementById("signup-username");
 var displayName = document.getElementById("display-name");
 var birthday = document.getElementById("birthday");
-var deleteUsername = document.getElementById("delete-username");
 
 //Miscellaneous
-var greeting = document.getElementById("greeting");
 var duplicate = false;
 
 //Combined function to be called on button press
@@ -205,7 +203,7 @@ var logOut = function() {
 };
 
 //Removes user from local storage if they exist
-var toDeleteUser = function() {
+var deleteCurrentUser = function() {
     var confirmed = window.confirm("Are you sure you want to delete your account?");
     if (confirmed) {
         deleteUser();
@@ -214,7 +212,7 @@ var toDeleteUser = function() {
 };
 
 //Once a page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons if they are loaded on the page in question
-window.onload = function() {    
+window.onload = function() {
     if (signupButton != null) {
         signupButton.addEventListener("click", signUp);
     }
@@ -227,8 +225,7 @@ window.onload = function() {
         logoutButton.addEventListener("click", logOut);
     }
 
-    if (deleteButton != null && greeting != null) {
-        deleteButton.addEventListener("click", function() {toDeleteUser(deleteUsername.value);});
-        greeting.textContent = "Welcome, " + loadData("DS") + "!";
+    if (deleteButton != null) {
+        deleteButton.addEventListener("click", deleteCurrentUser);
     }
 };
