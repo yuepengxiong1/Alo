@@ -164,20 +164,20 @@ function checkUser(checkName){
 //Outputs the current user's data as a string to be saved externally <Note: bad things may happen if attempting to run without an active user> 
 function exportCurrentUser(){
     let dataString = "";
-    let username = localStorage.getItem("CurrentUser");
+    let user = localStorage.getItem("CurrentUser");
     let highestChallenge = localStorage.getItem(user + "HighestChallenge");
     let highestAccepted = localStorage.getItem(user + "HighestAccepted");
     
-    dataString = username + "|" + highestChallenge + "|";
+    dataString = user + "|" + highestChallenge + "|";
     
-    for(int i = 1; i <= highestChallenge; i++){
+    for( i = 1; i <= highestChallenge; i++){
         let temp = localStorage.getItem(user + ":HighestChallenge" + i);
         dataString += (temp + "|");
     }
     
     dataString += (highestAccepted + "|");
     
-    for(int i = 1; i <= highestAccepted; i++){
+    for( i = 1; i <= highestAccepted; i++){
         let temp = localStorage.getItem(user + ":HighestAccepted" + i);
         dataString += (temp + "|");
     }
@@ -217,12 +217,17 @@ function importUser(dataString){
     index++;
     
     while(dataString.charAt(index) != '|'){
-        highestChallenge += dataString.charAt(index);
+        highestAvailable += dataString.charAt(index);
         index++;
     }
     index++;
     
-    for(int i = 1; i <= parseInt(highestChallenge, 10); i++ ){
+    
+    if(highestAvailable == "null"){
+        highestAvailable = 1;
+    }
+    
+    for( i = 1; i <= parseInt(highestAvailable, 10); i++ ){
         let temp = "";
         while(dataString.charAt(index) != '|'){
             temp += dataString.charAt(index);
@@ -233,13 +238,17 @@ function importUser(dataString){
     
     
     while(dataString.charAt(index) != '|'){
-        highestAccepted += dataString.charAt(index);
+        highestChallenge += dataString.charAt(index);
         index++;
     }
-    index++;
     
+    if(highestChallenge == "null"){
+        highestChallenge = 1;
+    }
+    
+    index++;
     localStorage.setItem(username + "highestAccepted", highestChallenge);
-    for(int i = 1; i <= parseInt(highestAccepted, 10); i++ ){
+    for( i = 1; i <= parseInt(highestChallenge, 10); i++ ){
         let temp = "";
         while(dataString.charAt(index) != '|'){
             temp += dataString.charAt(index);
@@ -300,6 +309,8 @@ var loginButton = document.getElementById("login-button");
 var signupButton = document.getElementById("signup-button");
 var logoutButton = document.getElementById("logout-button");
 var deleteButton = document.getElementById("delete-button");
+var importButton = document.getElementById("import-button");
+var exportButton = document.getElementById("export-button");
 
 //Text input fields
 var username = document.getElementById("usernameTextField");
@@ -357,6 +368,15 @@ var deleteCurrentUser = function() {
     }
 };
 
+var importPopup = function(){
+    let importData = window.prompt("Please enter a valid user data string:", "");
+    importUser(importData);
+};
+
+var exportPopup = function(){
+    window.alert(exportCurrentUser());
+};
+
 //Once a page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons if they are loaded on the page in question
 window.onload = function() {
     if (signupButton != null) {
@@ -373,5 +393,12 @@ window.onload = function() {
 
     if (deleteButton != null) {
         deleteButton.addEventListener("click", deleteCurrentUser);
+    }
+    
+    if (importButton != null){
+        importButton.addEventListener("click", importPopup);
+    }
+    if (exportButton != null){
+        exportButton.addEventListener("click", exportPopup);
     }
 };
