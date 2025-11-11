@@ -377,7 +377,10 @@ var deleteCurrentUser = function() {
 
 var importPopup = function(){
     let importData = window.prompt("Please enter a valid user data string:", "");
-    importUser(importData);
+    if(importData != null){
+        importUser(importData);
+    }
+    
 };
 
 var exportPopup = function(){
