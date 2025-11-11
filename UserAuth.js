@@ -381,8 +381,8 @@ var importPopup = function(){
     let importData = window.prompt("Please enter a valid user data string:", "");
     if(importData != null){
         importUser(importData);
+        window.location.href = "./main.html";
     }
-    
 };
 
 var exportPopup = function(){
