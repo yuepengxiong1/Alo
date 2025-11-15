@@ -2,6 +2,8 @@
 const darkModeToggle = document.getElementById('dark-mode-toggle');
 const highContrastToggle = document.getElementById('high-contrast-toggle');
 const fontSizeSelect = document.getElementById('font-size-select');
+const fontFamilySelect = document.getElementById('font-family-select');
+const fontColorSelect = document.getElementById('font-color-select');
 const htmlElement = document.documentElement;
 const deleteUserBtn = document.getElementById('delete-user-btn');
 
@@ -36,6 +38,30 @@ if (savedFontSize && savedFontSize !== 'medium') {
     // shows medium as selected if nothing is saved
     if (!savedFontSize) {
         fontSizeSelect.value = 'medium';
+    }
+}
+
+// check for saved font family preference
+const savedFontFamily = localStorage.getItem('fontFamily');
+if (savedFontFamily && savedFontFamily !== 'default') {
+    htmlElement.setAttribute('data-font-family', savedFontFamily);
+    fontFamilySelect.value = savedFontFamily;
+} else {
+    htmlElement.removeAttribute('data-font-family');
+    if (!savedFontFamily) {
+        fontFamilySelect.value = 'default';
+    }
+}
+
+// check for saved font color preference
+const savedFontColor = localStorage.getItem('fontColor');
+if (savedFontColor && savedFontColor !== 'default') {
+    htmlElement.setAttribute('data-font-color', savedFontColor);
+    fontColorSelect.value = savedFontColor;
+} else {
+    htmlElement.removeAttribute('data-font-color');
+    if (!savedFontColor) {
+        fontColorSelect.value = 'default';
     }
 }
 
@@ -83,6 +109,32 @@ fontSizeSelect.addEventListener('change', (event) => {
     }
 });
 
+// font family selector
+fontFamilySelect.addEventListener('change', (event) => {
+    const newFontFamily = event.target.value;
+    
+    if (newFontFamily === 'default') {
+        htmlElement.removeAttribute('data-font-family');
+        localStorage.setItem('fontFamily', 'default');
+    } else {
+        htmlElement.setAttribute('data-font-family', newFontFamily);
+        localStorage.setItem('fontFamily', newFontFamily);
+    }
+});
+
+// font color selector
+fontColorSelect.addEventListener('change', (event) => {
+    const newFontColor = event.target.value;
+    
+    if (newFontColor === 'default') {
+        htmlElement.removeAttribute('data-font-color');
+        localStorage.setItem('fontColor', 'default');
+    } else {
+        htmlElement.setAttribute('data-font-color', newFontColor);
+        localStorage.setItem('fontColor', newFontColor);
+    }
+});
+
 // reset to default Button
 const resetBtn = document.getElementById('reset-btn');
 
@@ -101,6 +153,16 @@ resetBtn.addEventListener('click', () => {
     htmlElement.removeAttribute('data-font-size');
     localStorage.setItem('fontSize', 'medium');
     fontSizeSelect.value = 'medium';
+    
+    // reset font family to default
+    htmlElement.removeAttribute('data-font-family');
+    localStorage.setItem('fontFamily', 'default');
+    fontFamilySelect.value = 'default';
+    
+    // reset font color to default
+    htmlElement.removeAttribute('data-font-color');
+    localStorage.setItem('fontColor', 'default');
+    fontColorSelect.value = 'default';
     
     // visual feedback
     resetBtn.textContent = 'Reset!';

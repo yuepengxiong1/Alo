@@ -8,19 +8,52 @@
     <link rel="stylesheet" href="styles.css">
     <script type="text/javascript" src="UserAuth.js" defer></script>
     <script type="text/javascript" src="mainPointsHandler.js" defer></script>
+    <script>
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+        }
+
+        const savedContrast = localStorage.getItem('highContrast');
+        if (savedContrast === 'true') {
+            htmlElement.setAttribute('data-contrast', 'high');
+        }
+        
+        const savedFontFamily = localStorage.getItem('fontFamily');
+        if (savedFontFamily && savedFontFamily !== 'default') {
+            htmlElement.setAttribute('data-font-family', savedFontFamily);
+        
+
+        }
+
+        const savedFontColor = localStorage.getItem('fontColor');
+        if (savedFontColor && savedFontColor !== 'default') {
+            htmlElement.setAttribute('data-font-color', savedFontColor);
+         
+        }
+
+        
+
+        const savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            htmlElement.setAttribute('data-font-size', savedFontSize);
+        }
+    </script>
 </head>
 <body>
     <!-- Header Section -->
     <header id="wrapperLoggedIn">
         <div id="headerLoggedIn">
-            <img src="images/aloBanner.png" id="aloBanner" alt="Alo Banner">
+            <img src="images/aloFixedBanner.png" id="aloFixedBanner" alt="Alo Banner">
         </div>
     </header>
 
     <!-- Navigation -->
     <nav class="nav-bar">
-        <a href="profile.html" class="nav-item">Profile</a>
-        <a href="settings.html" class="nav-item">Settings</a>
+        <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="settings.html" class="nav-item">Settings 🛠️</a>
         <a href="flights.html" class="nav-item">Flights</a>
         <a href="#" class="nav-item" id="logout-button">Log Out</a>
     </nav>

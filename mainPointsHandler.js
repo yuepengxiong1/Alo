@@ -45,42 +45,269 @@ document.addEventListener('DOMContentLoaded', function() {
         let pointsNeeded = 50;
 
         // Task array
+        // Inject styles needed for card grid and flip interactions
+        (function injectObjectListStyles() {
+            if (document.getElementById('object-list-card-styles')) return;
+            const css = `
+            
+            `;
+            const style = document.createElement('style');
+            style.id = 'object-list-card-styles';
+            style.textContent = css;
+            document.head.appendChild(style);
+        })();
+
+        // Detailed task catalog
         const allTasks = [
-            { id: "plant_tree", name: "Plant a tree", points: 30 },
-            { id: "water_plants", name: "Water indoor plants", points: 5 },
-            { id: "recycle_paper", name: "Recycle paper", points: 5 },
-            { id: "bring_bag", name: "Bring a reusable bag", points: 5 },
-            { id: "turn_off_tap", name: "Turn off the tap while brushing", points: 5 },
-            { id: "bike_short", name: "Bike for short trips", points: 10 },
-            { id: "use_mug", name: "Use a reusable mug", points: 5 },
-            { id: "compost_kitchen", name: "Compost kitchen scraps", points: 15 },
-            { id: "switch_led", name: "Switch to LED bulbs", points: 10 },
-            { id: "plant_garden", name: "Plant a garden", points: 25 },
-            { id: "reduce_plastic", name: "Reduce plastic usage", points: 10 },
-            { id: "donate_clothes", name: "Donate old clothes", points: 10 },
-            { id: "use_bike", name: "Use a bike instead of a car", points: 15 },
-            { id: "save_energy", name: "Save energy by unplugging devices", points: 5 },
-            { id: "join_cleanup", name: "Join a community cleanup", points: 20 }
-        ];
+            {
+            id: "meatless_meal",
+            name: "Meatless Monday",
+            desc: "Swap one beef-based meal for a plant-based option today.",
+            emissions: 3.0, // kg CO2e saved
+            points: 10
+            },
+            {
+            id: "cold_laundry",
+            name: "Cold Wash Laundry",
+            desc: "Wash a full load of laundry using cold water.",
+            emissions: 0.5,
+            points: 5
+            },
+            {
+            id: "line_dry",
+            name: "Line Dry",
+            desc: "Air-dry a full load of laundry instead of using the dryer.",
+            emissions: 0.9,
+            points: 10
+            },
+            {
+            id: "short_shower",
+            name: "Speedy Shower",
+            desc: "Cut your shower time by 5 minutes today.",
+            emissions: 0.7,
+            points: 5
+            },
+            {
+            id: "bike_errand",
+            name: "Bike That Errand",
+            desc: "Bike or walk for a short errand (≈3 miles roundtrip).",
+            emissions: 1.1,
+            points: 15
+            },
+            {
+            id: "inflate_tires",
+            name: "Top Up Tires",
+            desc: "Inflate car tires to recommended PSI to improve efficiency.",
+            emissions: 0.3,
+            points: 5
+            },
+            {
+            id: "telecommute",
+            name: "Work From Home",
+            desc: "Telecommute for a day to skip your car commute.",
+            emissions: 3.0,
+            points: 20
+            },
+            {
+            id: "public_transit",
+            name: "Transit Commute",
+            desc: "Use public transport for your commute today.",
+            emissions: 2.4,
+            points: 15
+            },
+            {
+            id: "carpool",
+            name: "Carpool Crew",
+            desc: "Carpool with at least one other person for a trip.",
+            emissions: 1.2,
+            points: 10
+            },
+            {
+            id: "batch_errands",
+            name: "Batch Errands",
+            desc: "Combine errands into one efficient trip.",
+            emissions: 0.8,
+            points: 10
+            },
+            {
+            id: "reusable_bottle",
+            name: "Refill & Go",
+            desc: "Use a reusable bottle and skip a single-use plastic bottle.",
+            emissions: 0.1,
+            points: 5
+            },
+            {
+            id: "fix_leak",
+            name: "Fix That Drip",
+            desc: "Repair a leaky faucet or showerhead.",
+            emissions: 0.2,
+            points: 10
+            },
+            {
+            id: "unplug_idle",
+            name: "Vampire Slayers",
+            desc: "Unplug idle chargers and devices when not in use.",
+            emissions: 0.05,
+            points: 5
+            },
+            {
+            id: "pressure_cooker",
+            name: "Fast Cook",
+            desc: "Use a pressure cooker or microwave instead of an oven.",
+            emissions: 0.4,
+            points: 5
+            },
+            {
+            id: "replace_filter",
+            name: "Fresh Filter",
+            desc: "Replace/clean your HVAC or AC filter for better efficiency.",
+            emissions: 0.2,
+            points: 5
+            },
+            {
+            id: "lower_thermostat",
+            name: "Cozy-Efficient",
+            desc: "Lower your heating thermostat by 2°F for the day.",
+            emissions: 0.6,
+            points: 10
+            },
+            {
+            id: "use_fan",
+            name: "Breeze Before AC",
+            desc: "Use a fan instead of AC for comfort where possible.",
+            emissions: 0.2,
+            points: 5
+            },
+            {
+            id: "plant_shade_tree",
+            name: "Plant a Shade Tree",
+            desc: "Plant a native shade tree to reduce future cooling needs.",
+            emissions: 5.0,
+            points: 25
+            },
+            {
+            id: "switch_led",
+            name: "Bright Ideas",
+            desc: "Replace two incandescent bulbs with LEDs.",
+            emissions: 0.5,
+            points: 10
+            },
+            {
+            id: "compost_kitchen",
+            name: "Kitchen Compost",
+            desc: "Start or add to a compost bin with today's food scraps.",
+            emissions: 0.5,
+            points: 15
+            },
+            {
+            id: "bring_bag",
+            name: "Bag Hero",
+            desc: "Bring a reusable bag and skip single-use bags.",
+            emissions: 0.02,
+            points: 5
+            }
+        ].map(t => ({
+            ...t,
+            image: `/images/tasks/${t.id}.png`,
+            defaultImage: '/images/defaultimage.png'
+        }));
 
-
-        // Pick 3 random tasks
+        // Pick 10 random tasks
         function getRandomTasks(arr, count) {
             const shuffled = arr.slice().sort(() => 0.5 - Math.random());
             return shuffled.slice(0, count);
         }
 
-        const selectedTasks = getRandomTasks(allTasks, 5);
+        const selectedTasks = getRandomTasks(allTasks, 10);
 
-        // Populate the task list
-        selectedTasks.forEach(task => {
+        // Switch UL into "cards" mode
+        objectList.classList.add('cards-mode');
+
+        function createTaskCard(task) {
             const li = document.createElement('li');
-            li.className = 'object-select';
+            li.className = 'object-card';
             li.dataset.id = task.id;
             li.dataset.name = task.name;
-            li.dataset.points = task.points;
-            li.textContent = `${task.name} (${task.points} pts)`;
-            objectList.appendChild(li);
+            li.dataset.points = String(task.points);
+
+            const inner = document.createElement('div');
+            inner.className = 'card-inner';
+
+            // Front
+            const front = document.createElement('div');
+            front.className = 'card-face card-front';
+            const img = document.createElement('img');
+            img.src = task.image;
+            img.alt = task.name;
+            img.loading = 'lazy';
+            img.onerror = () => { img.style.visibility = 'hidden'; };
+            const overlay = document.createElement('div');
+            overlay.className = 'card-overlay';
+            overlay.textContent = task.name;
+            front.appendChild(img);
+            front.appendChild(overlay);
+
+            // Back
+            const back = document.createElement('div');
+            back.className = 'card-face card-back';
+            const title = document.createElement('div');
+            title.className = 'card-title';
+            title.textContent = task.name;
+
+            const desc = document.createElement('div');
+            desc.className = 'card-desc';
+            desc.textContent = task.desc;
+
+            const meta = document.createElement('div');
+            meta.className = 'card-meta';
+            const emission = document.createElement('span');
+            emission.textContent = `~${task.emissions} kg CO2e saved`;
+            const pts = document.createElement('span');
+            pts.textContent = `${task.points} pts`;
+            meta.appendChild(emission);
+            meta.appendChild(pts);
+
+            const accept = document.createElement('button');
+            accept.className = 'accept-task';
+            accept.type = 'button';
+            accept.textContent = 'Accept Task';
+
+            back.appendChild(title);
+            back.appendChild(desc);
+            back.appendChild(meta);
+            back.appendChild(accept);
+
+            inner.appendChild(front);
+            inner.appendChild(back);
+            li.appendChild(inner);
+            return li;
+        }
+
+        // Populate cards
+        selectedTasks.forEach(task => {
+            objectList.appendChild(createTaskCard(task));
+        });
+
+        // Card interactions (flip and accept)
+        objectList.addEventListener('click', function(e) {
+            const acceptBtn = e.target.closest('.accept-task');
+            if (acceptBtn) {
+            const card = acceptBtn.closest('li.object-card');
+            if (!card) return;
+            const name = card.dataset.name;
+            const id = card.dataset.id;
+            const points = parseInt(card.dataset.points || '0', 10);
+            const newTask = createTaskItem(name, id, points);
+            tasksList.appendChild(newTask);
+            card.remove();
+            return;
+            }
+
+            const cardShell = e.target.closest('li.object-card');
+            if (cardShell) {
+            // Click toggles flip unless it's on the accept button (handled above)
+            cardShell.classList.toggle('flipped');
+            }
         });
 
         function updateLevelProgressBar() {
