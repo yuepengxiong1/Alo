@@ -36,6 +36,8 @@
          
         }
     </script>
+    <script src="UserAuth.js" defer></script>
+    <script src="flightsHandler.js" defer></script>
     <title>Flights ✈️</title>
 </head>
 <body>
@@ -45,15 +47,35 @@
         </div>
     </div>
 
-    <div class="nav-bar">
-        <a href="main.html" class="nav-item" aria-current="page">Main🌱</a>
+    <nav class="nav-bar">
+        <a href="main.html" class="nav-item">Main🌱</a>
         <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="flights.html" class="nav-item nav-item-current" aria-current="page">Flights ✈️</a>
         <a href="settings.html" class="nav-item">Settings 🛠️</a>
-        <a class="nav-item" id="logout-button">Log Out</a>
-    </div>
+        <a href="#" class="nav-item" id="logout-button">Log Out</a>
+    </nav>
 
     <main class="flightLayout" id="flight-layout">
+        <!-- Eco-Efficiency Info Banner -->
+        <div class="eco-info-banner">
+            <h2>🌍 Eco-Efficient Flight Selection</h2>
+            <p>Choose flights with lower CO₂ emissions to reduce your carbon footprint. Each flight displays its estimated carbon emissions to help you make environmentally conscious travel decisions.</p>
+            <div class="eco-tips">
+                <span class="eco-tip">💡 Tip: Nonstop flights typically produce less CO₂</span>
+                <span class="eco-tip">🌱 Lower emissions = Greener travel</span>
+            </div>
+        </div>
+
         <aside class="flightFilters" id="flight-filters">
+            <!-- Eco Filter -->
+            <div class="flightFilterGroup flight-filter-eco">
+                <h3 class="flightFilterTitle">🌱 Eco-Efficiency</h3>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="all" checked /> All Flights</label>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="low" /> Low Emissions (&lt;100kg)</label>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="medium" /> Medium Emissions (100-200kg)</label>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="high" /> High Emissions (&gt;200kg)</label>
+            </div>
+
             <div class="flightFilterGroup" id="flight-filter-airlines">
                 <h3 class="flightFilterTitle">Airlines 🎫</h3>
                 <label class="flightFilterOption"><input type="checkbox" value="DL" /> Gamma</label>

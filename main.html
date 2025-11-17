@@ -52,11 +52,41 @@
 
     <!-- Navigation -->
     <nav class="nav-bar">
+        <a href="main.html" class="nav-item nav-item-current" aria-current="page">Main🌱</a>
         <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="flights.html" class="nav-item">Flights ✈️</a>
         <a href="settings.html" class="nav-item">Settings 🛠️</a>
-        <a href="flights.html" class="nav-item">Flights</a>
         <a href="#" class="nav-item" id="logout-button">Log Out</a>
     </nav>
+
+    <!-- Daily Status Bar -->
+    <section id="daily-status" class="status-bar" aria-label="Daily status">
+        <div class="status-item">
+            <span class="status-label">Daily tasks refresh in</span>
+            <span class="status-value" id="status-countdown">--:--:--</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-label">Last week</span>
+            <span class="status-value" id="status-co2-last-week">0 kg CO₂</span>
+        </div>
+
+        <div class="status-item status-center" aria-live="polite">
+            <span class="status-day" id="status-day-of-week">—</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-label">Today</span>
+            <span class="status-value" id="status-co2-today">0 kg CO₂</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-label">Weekly avg</span>
+            <span class="status-value" id="status-co2-week-avg">0 kg CO₂</span>
+        </div>
+    </section>
+
+    
 
     <!-- Main Content Grid -->
     <main id="main-grid">

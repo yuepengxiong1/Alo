@@ -5,7 +5,7 @@ const fontSizeSelect = document.getElementById('font-size-select');
 const fontFamilySelect = document.getElementById('font-family-select');
 const fontColorSelect = document.getElementById('font-color-select');
 const htmlElement = document.documentElement;
-const deleteUserBtn = document.getElementById('delete-user-btn');
+
 
 
 // check for saved dark mode preference

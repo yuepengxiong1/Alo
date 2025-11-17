@@ -9,7 +9,33 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="stylesaa.css">
     <link rel="stylesheet" href="Global.css">
-    
+    <script>
+        // Apply theme immediately - no variable declarations to avoid conflicts
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        const contrast = localStorage.getItem('highContrast');
+        if (contrast === 'true') {
+            document.documentElement.setAttribute('data-contrast', 'high');
+        }
+        
+        const fontFamily = localStorage.getItem('fontFamily');
+        if (fontFamily && fontFamily !== 'default') {
+            document.documentElement.setAttribute('data-font-family', fontFamily);
+        }
+
+        const fontColor = localStorage.getItem('fontColor');
+        if (fontColor && fontColor !== 'default') {
+            document.documentElement.setAttribute('data-font-color', fontColor);
+        }
+
+        const fontSize = localStorage.getItem('fontSize');
+        if (fontSize && fontSize !== 'medium') {
+            document.documentElement.setAttribute('data-font-size', fontSize);
+        }
+    </script>
 </head>
 <body>
         <!-- Header Section -->
@@ -27,6 +53,12 @@
         <a href="#" class="nav-item" id="logout-button">Log Out</a>
     </nav>
 
+    <!-- Difficulty Popup Notification -->
+    <div class="difficulty-popup" id="difficulty-popup">
+        <h3 id="popup-title">Difficulty Changed! 🔥</h3>
+        <p id="popup-text">Your difficulty has been updated.</p>
+    </div>
+
     <!-- difficulty option-->
     <div class="container">
         <div class="settings-section">
@@ -34,10 +66,12 @@
             <div class="section-content">
                 <div class="dropdown-container">
                     <select id="difficulty-select">
-                        <option value="">select diff</option>
+                        <option value="normal">Normal</option>
+                        <option value="hard">Hard</option>
+                        <option value="expert">Expert</option>
                     </select>
                 </div>
-                <button class="btn btn-primary">Apply ✅</button>
+                <button class="btn btn-primary" id="apply-difficulty">Apply ✅</button>
             </div>
         </div>
 
@@ -109,6 +143,55 @@
 
     <script src="UserAuth.js"></script> 
     <script src="siteSettings.js"></script>
+
+    <script>
+        // difficulty mode functionality
+        document.getElementById('apply-difficulty').addEventListener('click', function() {
+            const difficulty = document.getElementById('difficulty-select').value;
+            const popup = document.getElementById('difficulty-popup');
+            const popupTitle = document.getElementById('popup-title');
+            const popupText = document.getElementById('popup-text');
+            
+            // messages for the modes
+            const messages = {
+                normal: {
+                    title: "Normal Mode Activated! 🌱",
+                    text: "You will lose 15 points per day of no activity! Good luck!"
+                },
+                hard: {
+                    title: "Hard Mode Activated! 🔥",
+                    text: "Increased challenge! You will lose 25 points per day of inactivity! Good luck!"
+                },
+                expert: {
+                    title: "Expert Mode Activated! ⚡",
+                    text: "Maximum difficulty! Only for the most eco-friendly! You will lose 35 points per day of inactivity! Good luck!"
+                }
+            };
+            
+            // Set the popup content based on selected difficulty
+            popupTitle.textContent = messages[difficulty].title;
+            popupText.textContent = messages[difficulty].text;
+            
+            // save to localStorage
+            localStorage.setItem('difficulty', difficulty);
+            
+            // show popup
+            popup.classList.add('show');
+            
+            // hide popup after few seconds
+            setTimeout(function() {
+                popup.classList.remove('show');
+            }, 3800);
+        });
+
+        // Load saved difficulty on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedDifficulty = localStorage.getItem('difficulty');
+            if (savedDifficulty) {
+                document.getElementById('difficulty-select').value = savedDifficulty;
+            }
+        });
+    </script>
     <script>
         
     </script>
