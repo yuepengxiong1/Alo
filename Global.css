@@ -78,3 +78,60 @@ html {
 [data-font-size="large"] {
     font-size: 17px;
 }
+
+/* Font Family Options */
+[data-font-family="comic-sans"] body {
+    font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+}
+
+[data-font-family="default"] body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Font Color Options */
+[data-font-color="pink"] {
+    --text-primary: #d946a6;
+    --text-secondary: #f472b6;
+}
+
+[data-font-color="red"] {
+    --text-primary: #dc2626;
+    --text-secondary: #ef4444;
+}
+
+[data-font-color="blue"] {
+    --text-primary: #2563eb;
+    --text-secondary: #3b82f6;
+}
+
+/* Font color adjustments for dark mode */
+[data-theme="dark"][data-font-color="pink"] {
+    --text-primary: #f472b6;
+    --text-secondary: #f9a8d4;
+}
+
+[data-theme="dark"][data-font-color="red"] {
+    --text-primary: #ef4444;
+    --text-secondary: #f87171;
+}
+
+[data-theme="dark"][data-font-color="blue"] {
+    --text-primary: #60a5fa;
+    --text-secondary: #93c5fd;
+}
+
+/* Font color adjustments for high contrast mode */
+[data-contrast="high"][data-font-color="pink"] {
+    --text-primary: #c026d3;
+    --text-secondary: #d946ef;
+}
+
+[data-contrast="high"][data-font-color="red"] {
+    --text-primary: #b91c1c;
+    --text-secondary: #dc2626;
+}
+
+[data-contrast="high"][data-font-color="blue"] {
+    --text-primary: #1d4ed8;
+    --text-secondary: #2563eb;
+}

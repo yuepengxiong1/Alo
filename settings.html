@@ -6,92 +6,192 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings</title>
     
-    <link rel="stylesheet" href="Global.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="stylesaa.css">
+    <link rel="stylesheet" href="Global.css">
+    <script>
+        // Apply theme immediately - no variable declarations to avoid conflicts
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        const contrast = localStorage.getItem('highContrast');
+        if (contrast === 'true') {
+            document.documentElement.setAttribute('data-contrast', 'high');
+        }
+        
+        const fontFamily = localStorage.getItem('fontFamily');
+        if (fontFamily && fontFamily !== 'default') {
+            document.documentElement.setAttribute('data-font-family', fontFamily);
+        }
+
+        const fontColor = localStorage.getItem('fontColor');
+        if (fontColor && fontColor !== 'default') {
+            document.documentElement.setAttribute('data-font-color', fontColor);
+        }
+
+        const fontSize = localStorage.getItem('fontSize');
+        if (fontSize && fontSize !== 'medium') {
+            document.documentElement.setAttribute('data-font-size', fontSize);
+        }
+    </script>
 </head>
 <body>
         <!-- Header Section -->
     <header id="wrapperLoggedIn">
         <div id="headerLoggedIn">
-            <img src="images/aloBanner.png" id="aloBanner" alt="Alo Banner">
+            <img src="images/aloFixedBanner.png" id="aloFixedBanner" alt="Alo Banner">
         </div>
     </header>
 
     <!-- Navigation -->
     <nav class="nav-bar">
-        <a href="main.html" class="nav-item">Main</a>
-        <a href="profile.html" class="nav-item">Profile</a>
-        <a href="flights.html" class="nav-item">Flights</a>
+        <a href="main.html" class="nav-item">Main🌱</a>
+        <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="flights.html" class="nav-item">Flights ✈️</a>
         <a href="#" class="nav-item" id="logout-button">Log Out</a>
     </nav>
 
+    <!-- Difficulty Popup Notification -->
+    <div class="difficulty-popup" id="difficulty-popup">
+        <h3 id="popup-title">Difficulty Changed! 🔥</h3>
+        <p id="popup-text">Your difficulty has been updated.</p>
+    </div>
+
+    <!-- difficulty option-->
     <div class="container">
         <div class="settings-section">
-            <h2 class="section-title">Difficulty Mode</h2>
+            <h2 class="section-title">Difficulty Mode 🔥</h2>
             <div class="section-content">
                 <div class="dropdown-container">
                     <select id="difficulty-select">
-                        <option value="">select diff</option>
+                        <option value="normal">Normal</option>
+                        <option value="hard">Hard</option>
+                        <option value="expert">Expert</option>
                     </select>
                 </div>
-                <button class="btn btn-primary">Apply</button>
+                <button class="btn btn-primary" id="apply-difficulty">Apply ✅</button>
             </div>
         </div>
 
 
         <div class="settings-section">
-            <h2 class="section-title">Visuals</h2>
+            <h2 class="section-title">Visuals 🎨</h2>
             <div class="section-content">
                 <div class="visuals-grid">
                     <div class="toggle-container">
-                        <span>High Contrast</span>
+                        <span>High Contrast 🌓</span>
                         <div class="toggle-switch" id="high-contrast-toggle">
                             <div class="toggle-slider"></div>
                         </div>
                     </div>
-                    <button class="btn btn-secondary">Font</button>
+                    
+                    <div class="font-family-container">
+                        <label for="font-family-select">Font ✍️</label>
+                        <select id="font-family-select" class="font-family-select">
+                            <option value="default">Default</option>
+                            <option value="comic-sans">Comic Sans</option>
+                        </select>
+                    </div>
                     
                     <div class="toggle-container">
-                        <span>Dark Mode</span>
+                        <span>Dark Mode 🌙</span>
                         <div class="toggle-switch" id="dark-mode-toggle">
                             <div class="toggle-slider"></div>
                         </div>
                     </div>
                     
-                    <button class="btn btn-secondary">Font Color</button>
+                    <div class="font-color-container">
+                        <label for="font-color-select">Font Color 🌈</label>
+                        <select id="font-color-select" class="font-color-select">
+                            <option value="default">Default</option>
+                            <option value="pink">Pink</option>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                        </select>
+                    </div>
                     
                     <div class="font-size-container">
-                        <label for="font-size-select">Font Size</label>
+                        <label for="font-size-select">Font Size 🔎</label>
                         <select id="font-size-select" class="font-size-select">
                             <option value="small">Small</option>
-                            <option value="medium" selected>Medium</option>
+                            <option value="medium" selected>Medium </option>
                             <option value="large">Large</option>
                         </select>
                     </div>
                     
-                    <button class="btn btn-secondary" id="reset-btn">Reset to Default</button>
+                    <button class="btn btn-secondary" id="reset-btn">Reset to Default🔄</button>
                 </div>
             </div>
         </div>
 
         <div class="settings-section">
-            <h2 class="section-title">User Management</h2>
+            <h2 class="section-title">User Management 👤⚙️</h2>
             <div class="section-content">
                 <div class="user-management-buttons">
-                    <button class="btn btn-primary" id="export-button">Export Data</button>
-                    <button class="btn btn-primary" id="delete-button">Delete User</button>
+                    <button class="btn btn-primary" id="export-button">Export Data 💾➡️</button>
+                    <button class="btn btn-primary" id="delete-button">Delete User🚷</button>
                 </div>
             </div>
         </div>
 
         <div class="save-settings-container">
-            <a href="profile.html" class="btn btn-save" style="text-decoration: none;">Go to Profile Page</a>
+            <a href="profile.html" class="btn btn-save" style="text-decoration: none;">Go to Profile Page👤</a>
         </div>
     </div>
 
-    <script src="UserAuth.js"></script>
+    <script src="UserAuth.js"></script> 
     <script src="siteSettings.js"></script>
+
+    <script>
+        // difficulty mode functionality
+        document.getElementById('apply-difficulty').addEventListener('click', function() {
+            const difficulty = document.getElementById('difficulty-select').value;
+            const popup = document.getElementById('difficulty-popup');
+            const popupTitle = document.getElementById('popup-title');
+            const popupText = document.getElementById('popup-text');
+            
+            // messages for the modes
+            const messages = {
+                normal: {
+                    title: "Normal Mode Activated! 🌱",
+                    text: "You will lose 15 points per day of no activity! Good luck!"
+                },
+                hard: {
+                    title: "Hard Mode Activated! 🔥",
+                    text: "Increased challenge! You will lose 25 points per day of inactivity! Good luck!"
+                },
+                expert: {
+                    title: "Expert Mode Activated! ⚡",
+                    text: "Maximum difficulty! Only for the most eco-friendly! You will lose 35 points per day of inactivity! Good luck!"
+                }
+            };
+            
+            // Set the popup content based on selected difficulty
+            popupTitle.textContent = messages[difficulty].title;
+            popupText.textContent = messages[difficulty].text;
+            
+            // save to localStorage
+            localStorage.setItem('difficulty', difficulty);
+            
+            // show popup
+            popup.classList.add('show');
+            
+            // hide popup after few seconds
+            setTimeout(function() {
+                popup.classList.remove('show');
+            }, 3800);
+        });
+
+        // Load saved difficulty on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedDifficulty = localStorage.getItem('difficulty');
+            if (savedDifficulty) {
+                document.getElementById('difficulty-select').value = savedDifficulty;
+            }
+        });
+    </script>
     <script>
         
     </script>

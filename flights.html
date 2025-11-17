@@ -4,26 +4,80 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="styles.css" />
-    <title>Flights</title>
+    <link rel="stylesheet" href="Global.css">
+    <script>
+        const htmlElement = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            htmlElement.setAttribute('data-theme', 'dark');
+        }
+
+        const savedContrast = localStorage.getItem('highContrast');
+        if (savedContrast === 'true') {
+            htmlElement.setAttribute('data-contrast', 'high');
+        }
+
+        const savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            htmlElement.setAttribute('data-font-size', savedFontSize);
+        }
+        
+        const savedFontFamily = localStorage.getItem('fontFamily');
+        if (savedFontFamily && savedFontFamily !== 'default') {
+            htmlElement.setAttribute('data-font-family', savedFontFamily);
+        
+
+        }
+        
+        const savedFontColor = localStorage.getItem('fontColor');
+        if (savedFontColor && savedFontColor !== 'default') {
+            htmlElement.setAttribute('data-font-color', savedFontColor);
+         
+        }
+    </script>
+    <script src="UserAuth.js" defer></script>
+    <script src="flightsHandler.js" defer></script>
+    <title>Flights ✈️</title>
 </head>
 <body>
     <div id="wrapperLoggedIn">
         <div id="headerLoggedIn">
-            <img src="images/aloBanner.png" id="aloBanner" alt="Alo banner" />
+            <img src="images/aloFixedBanner.png" id="aloFixedBanner" alt="Alo banner" />
         </div>
     </div>
 
-    <div class="nav-bar">
-        <a href="main.html" class="nav-item" aria-current="page">Main</a>
-        <a href="profile.html" class="nav-item">Profile</a>
-        <a href="settings.html" class="nav-item">Settings</a>
-        <a class="nav-item" id="logout-button">Log Out</a>
-    </div>
+    <nav class="nav-bar">
+        <a href="main.html" class="nav-item">Main🌱</a>
+        <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="flights.html" class="nav-item nav-item-current" aria-current="page">Flights ✈️</a>
+        <a href="settings.html" class="nav-item">Settings 🛠️</a>
+        <a href="#" class="nav-item" id="logout-button">Log Out</a>
+    </nav>
 
     <main class="flightLayout" id="flight-layout">
+        <!-- Eco-Efficiency Info Banner -->
+        <div class="eco-info-banner">
+            <h2>🌍 Eco-Efficient Flight Selection</h2>
+            <p>Choose flights with lower CO₂ emissions to reduce your carbon footprint. Each flight displays its estimated carbon emissions to help you make environmentally conscious travel decisions.</p>
+            <div class="eco-tips">
+                <span class="eco-tip">💡 Tip: Nonstop flights typically produce less CO₂</span>
+                <span class="eco-tip">🌱 Lower emissions = Greener travel</span>
+            </div>
+        </div>
+
         <aside class="flightFilters" id="flight-filters">
+            <!-- Eco Filter -->
+            <div class="flightFilterGroup flight-filter-eco">
+                <h3 class="flightFilterTitle">🌱 Eco-Efficiency</h3>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="all" checked /> All Flights</label>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="low" /> Low Emissions (&lt;100kg)</label>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="medium" /> Medium Emissions (100-200kg)</label>
+                <label class="flightFilterOption"><input type="radio" name="eco" value="high" /> High Emissions (&gt;200kg)</label>
+            </div>
+
             <div class="flightFilterGroup" id="flight-filter-airlines">
-                <h3 class="flightFilterTitle">Airlines</h3>
+                <h3 class="flightFilterTitle">Airlines 🎫</h3>
                 <label class="flightFilterOption"><input type="checkbox" value="DL" /> Gamma</label>
                 <label class="flightFilterOption"><input type="checkbox" value="AA" /> UnitedStatesan</label>
                 <label class="flightFilterOption"><input type="checkbox" value="UA" /> Divided</label>
@@ -31,22 +85,22 @@
             </div>
 
             <div class="flightFilterGroup" id="flight-filter-stops">
-                <h3 class="flightFilterTitle">Stops</h3>
-                <label class="flightFilterOption"><input type="radio" name="stops" value="nonstop" /> Nonstop</label>
+                <h3 class="flightFilterTitle">Stops🚨</h3>
+                <label class="flightFilterOption"><input type="radio" name="stops" value="nonstop" /> Nonstop💨</label>
                 <label class="flightFilterOption"><input type="radio" name="stops" value="1" /> 1 stop</label>
                 <label class="flightFilterOption"><input type="radio" name="stops" value="2plus" /> 2+ stops</label>
             </div>
 
             <div class="flightFilterGroup" id="flight-filter-times">
-                <h3 class="flightFilterTitle">Departure Time</h3>
-                <label class="flightFilterOption"><input type="checkbox" value="morning" /> Morning</label>
-                <label class="flightFilterOption"><input type="checkbox" value="afternoon" /> Afternoon</label>
-                <label class="flightFilterOption"><input type="checkbox" value="evening" /> Evening</label>
-                <label class="flightFilterOption"><input type="checkbox" value="night" /> Night</label>
+                <h3 class="flightFilterTitle">Departure Time ⏱️</h3>
+                <label class="flightFilterOption"><input type="checkbox" value="morning" /> Morning🐣</label>
+                <label class="flightFilterOption"><input type="checkbox" value="afternoon" /> Afternoon 🌤️</label>
+                <label class="flightFilterOption"><input type="checkbox" value="evening" /> Evening🌆</label>
+                <label class="flightFilterOption"><input type="checkbox" value="night" /> Night🌃</label>
             </div>
 
             <div class="flightFilterGroup" id="flight-filter-price">
-                <h3 class="flightFilterTitle">Max Price</h3>
+                <h3 class="flightFilterTitle">Max Price💰</h3>
                 <input type="range" min="50" max="2000" value="600" step="10" class="flightFilterRange" id="flight-filter-price-range" style="width: 100%; max-width: 100%; box-sizing: border-box;" />
                 <div class="flightFilterRangeValue" id="flight-filter-price-value">$600</div>
             </div>
@@ -91,7 +145,7 @@
                 <div class="flightCardRight">
                     <div class="flightPrice" id="flight-1-price">$329</div>
                     <div class="flightEmissions" id="flight-1-emissions">142 kg CO2e</div>
-                    <button class="flightSelectBtn" id="flight-1-select">Select</button>
+                    <button class="flightSelectBtn" id="flight-1-select">Select🎯</button>
                 </div>
             </div>
 
@@ -127,4 +181,3 @@
     </main>
 </body>
 </html>
-

@@ -159,3 +159,38 @@ select:focus {
         grid-template-columns: 1fr;
     }
 }
+
+/* popup notification Styles */
+.difficulty-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--bg-secondary);
+    border: 3px solid var(--accent-green);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 16px var(--shadow);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    max-width: 500px;
+    text-align: center;
+}
+
+.difficulty-popup.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.difficulty-popup h3 {
+    color: var(--accent-green);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.difficulty-popup p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
