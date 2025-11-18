@@ -13,7 +13,7 @@ function setCurrentUser(username){
 }
 
 
-//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography
+//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week
 function saveData(type, data){
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
@@ -48,6 +48,16 @@ function saveData(type, data){
             localStorage.setItem(user + ":PlantScore", data);
         }else if(type == "LV"){
             localStorage.setItem(user + ":Level", data);
+        }else if(type == "TP"){
+            localStorage.setItem(user + ":TotalPoints", data);
+        }else if(type == "PN"){
+            localStorage.setItem(user + ":PointsNeeded", data);
+        }else if(type == "C2T"){
+            localStorage.setItem(user + ":CO2Today", data);
+        }else if(type == "C2W"){
+            localStorage.setItem(user + ":CO2Week", data);
+        }else if(type == "C2L"){
+            localStorage.setItem(user + ":CO2LastWeek", data);
         }else if(type == "DS"){
             localStorage.setItem(user + ":DisplayName", data);
         }else if(type == "BD"){
@@ -62,7 +72,7 @@ function saveData(type, data){
     }
 }
 
-//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
+//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
 function loadData(type){  
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
@@ -95,6 +105,16 @@ function loadData(type){
             return(localStorage.getItem(user + ":PlantScore"));
         }else if(type == "LV"){
             return(localStorage.getItem(user + ":Level"));
+        }else if(type == "TP"){
+            return(localStorage.getItem(user + ":TotalPoints"));
+        }else if(type == "PN"){
+            return(localStorage.getItem(user + ":PointsNeeded"));
+        }else if(type == "C2T"){
+            return(localStorage.getItem(user + ":CO2Today"));
+        }else if(type == "C2W"){
+            return(localStorage.getItem(user + ":CO2Week"));
+        }else if(type == "C2L"){
+            return(localStorage.getItem(user + ":CO2LastWeek"));
         }else if(type == "DS"){
             return(localStorage.getItem(user + ":DisplayName"));
         }else if(type == "BD"){
@@ -146,6 +166,11 @@ function deleteUser(){
     localStorage.removeItem(user + ":LastOnline");
     localStorage.removeItem(user + ":PlantScore");
     localStorage.removeItem(user + ":Level");
+    localStorage.removeItem(user + ":TotalPoints");
+    localStorage.removeItem(user + ":PointsNeeded");
+    localStorage.removeItem(user + ":CO2Today");
+    localStorage.removeItem(user + ":CO2Week");
+    localStorage.removeItem(user + ":CO2LastWeek");
     localStorage.removeItem(user + ":DisplayName");
     localStorage.removeItem(user + ":BirthDay");
     localStorage.removeItem(user + ":BIo");
@@ -175,6 +200,26 @@ function checkUser(checkName){
     }
 }
 
+//Returns an array of all registered usernames in the system
+function getAllUsers(){
+    const users = [];
+    const systemKeys = ['CurrentUser', 'theme', 'highContrast', 'fontSize', 'fontFamily', 'fontColor'];
+    
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        
+        // Check if this is a user key (format: "username" = "true")
+        if (key && localStorage.getItem(key) === 'true') {
+            // Skip system keys
+            if (!systemKeys.includes(key)) {
+                users.push(key);
+            }
+        }
+    }
+    
+    return users;
+}
+
 //Outputs the current user's data as a string to be saved externally <Note: bad things may happen if attempting to run without an active user> 
 function exportCurrentUser(){
     let dataString = "";
@@ -198,11 +243,17 @@ function exportCurrentUser(){
     
     let lastOnline = localStorage.getItem(user + ":LastOnline");
     let plantScore = localStorage.getItem(user + ":PlantScore");
+    let level = localStorage.getItem(user + ":Level");
+    let totalPoints = localStorage.getItem(user + ":TotalPoints");
+    let pointsNeeded = localStorage.getItem(user + ":PointsNeeded");
+    let co2Today = localStorage.getItem(user + ":CO2Today");
+    let co2Week = localStorage.getItem(user + ":CO2Week");
+    let co2LastWeek = localStorage.getItem(user + ":CO2LastWeek");
     let displayName = localStorage.getItem(user + ":DisplayName");
     let birthDay = localStorage.getItem(user + ":BirthDay");
     let bio = localStorage.getItem(user + ":BIo");
     
-    dataString += (lastOnline + "|" + plantScore + "|" + displayName + "|" + birthDay + "|" + bio + "|");
+    dataString += (lastOnline + "|" + plantScore + "|" + level + "|" + totalPoints + "|" + pointsNeeded + "|" + co2Today + "|" + co2Week + "|" + co2LastWeek + "|" + displayName + "|" + birthDay + "|" + bio + "|");
     
     return(dataString);
 }
@@ -214,6 +265,12 @@ function importUser(dataString){
     let highestAvailable = "";
     let lastOnline = "";
     let plantScore = "";
+    let level = "";
+    let totalPoints = "";
+    let pointsNeeded = "";
+    let co2Today = "";
+    let co2Week = "";
+    let co2LastWeek = "";
     let displayName = "";
     let birthDay = "";
     let bio = "";
@@ -290,6 +347,47 @@ function importUser(dataString){
     localStorage.setItem(username + ":PlantScore", plantScore);
     index++;
     
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        level += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":Level", level);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        totalPoints += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":TotalPoints", totalPoints);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        pointsNeeded += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":PointsNeeded", pointsNeeded);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        co2Today += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":CO2Today", co2Today);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        co2Week += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":CO2Week", co2Week);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        co2LastWeek += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":CO2LastWeek", co2LastWeek);
+    index++;
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         displayName += dataString.charAt(index);

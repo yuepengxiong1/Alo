@@ -5,6 +5,31 @@
         <title>Alo: Log In</title>
         <link rel="stylesheet" href="Global.css" />
         <link rel="stylesheet" href="styles.css" />
+        <script>
+            // Theme is locked to default (light) - no changes allowed
+            const htmlElement = document.documentElement;
+            htmlElement.removeAttribute('data-theme');
+            
+            const savedContrast = localStorage.getItem('highContrast');
+            if (savedContrast === 'true') {
+                htmlElement.setAttribute('data-contrast', 'high');
+            }
+            
+            const savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) {
+                htmlElement.setAttribute('data-font-size', savedFontSize);
+            }
+            
+            const savedFontFamily = localStorage.getItem('fontFamily');
+            if (savedFontFamily && savedFontFamily !== 'default') {
+                htmlElement.setAttribute('data-font-family', savedFontFamily);
+            }
+            
+            const savedFontColor = localStorage.getItem('fontColor');
+            if (savedFontColor && savedFontColor !== 'default') {
+                htmlElement.setAttribute('data-font-color', savedFontColor);
+            }
+        </script>
         <script type="text/javascript" src="UserAuth.js" defer></script>
     </head>
     <body>
@@ -34,7 +59,4 @@
             Made by Yuepeng Xiong, August Terrell, Nicholas Perron, Johnathan Lopez
         </footer>
     </body>
-    <script>
-       
-</script>
 </html>
