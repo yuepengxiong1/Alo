@@ -284,6 +284,7 @@ function importUser(dataString){
     }
     
     localStorage.setItem(username, true);
+    localStorage.setItem("CurrentUser", username);
     index++;
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
