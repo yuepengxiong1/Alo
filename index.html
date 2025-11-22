@@ -1,86 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Settings</title>
-    
-    <link rel="stylesheet" href="Global.css">
+    <title>Alo - Sustainable Living Made Simple</title>
     <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="nav-bar">
-        <a href="main.html" class="nav-item">Main</a>
-        <a href="profile.html" class="nav-item">Profile</a>
-        <a class="nav-item" id="logout-button">Log Out</a>
-    </div>
-    <div class="container">
-        <div class="settings-section">
-            <h2 class="section-title">Difficulty Mode</h2>
-            <div class="section-content">
-                <div class="dropdown-container">
-                    <select id="difficulty-select">
-                        <option value="">select diff</option>
-                    </select>
-                </div>
-                <button class="btn btn-primary">Apply</button>
-            </div>
-        </div>
+    <link rel="stylesheet" href="Global.css">
+    <script>
+        // Apply accessibility settings immediately to prevent flash
+        const htmlElement = document.documentElement;
 
+        // Theme is locked to default (light) - no dark mode
+        htmlElement.removeAttribute('data-theme');
 
-        <div class="settings-section">
-            <h2 class="section-title">Visuals</h2>
-            <div class="section-content">
-                <div class="visuals-grid">
-                    <div class="toggle-container">
-                        <span>High Contrast</span>
-                        <div class="toggle-switch" id="high-contrast-toggle">
-                            <div class="toggle-slider"></div>
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary">Font</button>
-                    
-                    <div class="toggle-container">
-                        <span>Dark Mode</span>
-                        <div class="toggle-switch" id="dark-mode-toggle">
-                            <div class="toggle-slider"></div>
-                        </div>
-                    </div>
-                    
-                    <button class="btn btn-secondary">Font Color</button>
-                    
-                    <div class="font-size-container">
-                        <label for="font-size-select">Font Size</label>
-                        <select id="font-size-select" class="font-size-select">
-                            <option value="small">Small</option>
-                            <option value="medium" selected>Medium</option>
-                            <option value="large">Large</option>
-                        </select>
-                    </div>
-                    
-                    <button class="btn btn-secondary" id="reset-btn">Reset to Default</button>
-                </div>
-            </div>
-        </div>
+        const savedContrast = localStorage.getItem('highContrast');
+        if (savedContrast === 'true') {
+            htmlElement.setAttribute('data-contrast', 'high');
+        }
 
-        <div class="settings-section">
-            <h2 class="section-title">User Management</h2>
-            <div class="section-content">
-                <div class="user-management-buttons">
-                    
-                    <button class="btn btn-primary" id="export-button">Export Data</button>
-                    <button class="btn btn-primary" id="delete-button">Delete User</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="save-settings-container">
-            <a href="profile.html" class="btn btn-save" style="text-decoration: none;">Go to Profile Page</a>
-        </div>
-    </div>
-
+        const savedFontSize = localStorage.getItem('fontSize');
+        if (savedFontSize) {
+            htmlElement.setAttribute('data-font-size', savedFontSize);
+        }
+        
+        const savedFontFamily = localStorage.getItem('fontFamily');
+        if (savedFontFamily && savedFontFamily !== 'default') {
+            htmlElement.setAttribute('data-font-family', savedFontFamily);
+        }
+        
+        const savedFontColor = localStorage.getItem('fontColor');
+        if (savedFontColor && savedFontColor !== 'default') {
+            htmlElement.setAttribute('data-font-color', savedFontColor);
+        }
+    </script>
     <script src="UserAuth.js"></script>
-    <script src="script.js"></script>
+    <script src="generateTestUsers.js"></script>
+    <script src="communityImpact.js" defer></script>
+    <script>
+        // Auto-generate test users on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            // Check if we already have users (to avoid regenerating every time)
+            const existingUsers = getAllUsers();
+            if (existingUsers.length < 50) {
+                console.log('Generating 50 test users...');
+                generateTestUsers(50, false);
+            } else {
+                console.log(`Already have ${existingUsers.length} users. Skipping generation.`);
+            }
+        });
+    </script>
+</head>
+<body class="landing-page">
+    <!-- Hero Section -->
+    <div class="landing-container">
+        <div class="landing-header">
+            <img src="images/aloFixedBanner.png" class="landing-logo" alt="Alo Logo">
+        </div>
+
+        <section class="hero-section">
+            <h1 class="hero-title">Welcome to Alo 🌱</h1>
+            <p class="hero-subtitle">Your Journey to Sustainable Living Starts Here</p>
+            <p class="hero-description">
+                Track your carbon footprint, complete eco-friendly challenges, and grow your virtual plant 
+                as you make a real difference in the world. Join thousands of users making sustainable choices every day.
+            </p>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3 class="feature-title">Track Your Impact</h3>
+                <p class="feature-description">Monitor your daily CO₂ emissions and see your environmental impact in real-time.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3 class="feature-title">Complete Challenges</h3>
+                <p class="feature-description">Choose from 21 eco-friendly tasks and earn points while helping the planet.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌳</div>
+                <h3 class="feature-title">Grow Your Plant</h3>
+                <p class="feature-description">Level up your virtual plant as you complete challenges and make sustainable choices.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✈️</div>
+                <h3 class="feature-title">Eco-Efficient Travel</h3>
+                <p class="feature-description">Choose flights based on emissions and make environmentally conscious travel decisions.</p>
+            </div>
+        </section>
+
+        <!-- Community Impact Section -->
+        <section class="community-impact-section">
+            <h2 class="section-title">Our Community's Impact</h2>
+            <p class="section-subtitle">See how Alo users are collectively reducing CO₂ emissions</p>
+            
+            <div class="impact-metrics-explanation">
+                <p><strong>📊 What This Shows:</strong> The graph compares the average daily CO₂ savings of Alo community members (green line) against the typical daily emissions of an average American (red line - approximately 38 kg CO₂ per day, based on 2023 USA data). The average American produces about 13.8 tonnes of CO₂ per year from energy use, transportation, food, and goods/services. Lower emissions mean a smaller carbon footprint and a healthier planet!</p>
+                <p class="demo-note">💡 <em>Demo Note: Test users have been generated to demonstrate the community impact features. In production, this would reflect real user data from actual sustainability actions.</em></p>
+            </div>
+            
+            <div class="impact-graph-container">
+                <div class="graph-legend">
+                    <div class="legend-item">
+                        <span class="legend-color community-line-color"></span>
+                        <span class="legend-label">Alo Community Average (per user)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color normal-line-color"></span>
+                        <span class="legend-label">Average American Emissions (~38 kg/day)</span>
+                    </div>
+                </div>
+                
+                <div class="impact-graph">
+                    <svg id="line-graph" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+                        <!-- Y-axis labels -->
+                        <g class="y-axis">
+                            <text x="40" y="60" class="axis-label" text-anchor="end">40 kg</text>
+                            <text x="40" y="135" class="axis-label" text-anchor="end">32 kg</text>
+                            <text x="40" y="210" class="axis-label" text-anchor="end">24 kg</text>
+                            <text x="40" y="285" class="axis-label" text-anchor="end">16 kg</text>
+                            <text x="40" y="360" class="axis-label" text-anchor="end">8 kg</text>
+                            <line x1="50" y1="50" x2="50" y2="370" class="axis-line" />
+                        </g>
+                        
+                        <!-- X-axis labels -->
+                        <g class="x-axis">
+                            <text x="110" y="390" class="axis-label" text-anchor="middle">Day 1</text>
+                            <text x="210" y="390" class="axis-label" text-anchor="middle">Day 2</text>
+                            <text x="310" y="390" class="axis-label" text-anchor="middle">Day 3</text>
+                            <text x="410" y="390" class="axis-label" text-anchor="middle">Day 4</text>
+                            <text x="510" y="390" class="axis-label" text-anchor="middle">Day 5</text>
+                            <text x="610" y="390" class="axis-label" text-anchor="middle">Day 6</text>
+                            <text x="710" y="390" class="axis-label" text-anchor="middle">Day 7</text>
+                            <line x1="50" y1="370" x2="750" y2="370" class="axis-line" />
+                        </g>
+                        
+                        <!-- Grid lines -->
+                        <g class="grid-lines">
+                            <line x1="50" y1="60" x2="750" y2="60" class="grid-line" />
+                            <line x1="50" y1="135" x2="750" y2="135" class="grid-line" />
+                            <line x1="50" y1="210" x2="750" y2="210" class="grid-line" />
+                            <line x1="50" y1="285" x2="750" y2="285" class="grid-line" />
+                            <line x1="50" y1="360" x2="750" y2="360" class="grid-line" />
+                        </g>
+                        
+                        <!-- Average person line (baseline) -->
+                        <polyline id="normal-line" class="line-path normal-line" points="110,60 210,60 310,60 410,60 510,60 610,60 710,60" />
+                        <circle cx="110" cy="60" r="4" class="line-dot normal-dot" />
+                        <circle cx="210" cy="60" r="4" class="line-dot normal-dot" />
+                        <circle cx="310" cy="60" r="4" class="line-dot normal-dot" />
+                        <circle cx="410" cy="60" r="4" class="line-dot normal-dot" />
+                        <circle cx="510" cy="60" r="4" class="line-dot normal-dot" />
+                        <circle cx="610" cy="60" r="4" class="line-dot normal-dot" />
+                        <circle cx="710" cy="60" r="4" class="line-dot normal-dot" />
+                        
+                        <!-- Community average line (dynamic) -->
+                        <polyline id="community-line" class="line-path community-line" points="110,360 210,360 310,360 410,360 510,360 610,360 710,360" />
+                        <circle id="community-dot-1" cx="110" cy="360" r="5" class="line-dot community-dot" />
+                        <circle id="community-dot-2" cx="210" cy="360" r="5" class="line-dot community-dot" />
+                        <circle id="community-dot-3" cx="310" cy="360" r="5" class="line-dot community-dot" />
+                        <circle id="community-dot-4" cx="410" cy="360" r="5" class="line-dot community-dot" />
+                        <circle id="community-dot-5" cx="510" cy="360" r="5" class="line-dot community-dot" />
+                        <circle id="community-dot-6" cx="610" cy="360" r="5" class="line-dot community-dot" />
+                        <circle id="community-dot-7" cx="710" cy="360" r="5" class="line-dot community-dot" />
+                        
+                        <!-- Value labels -->
+                        <text id="normal-label-1" x="110" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        <text id="normal-label-2" x="210" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        <text id="normal-label-3" x="310" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        <text id="normal-label-4" x="410" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        <text id="normal-label-5" x="510" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        <text id="normal-label-6" x="610" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        <text id="normal-label-7" x="710" y="45" class="value-label normal-value" text-anchor="middle">38</text>
+                        
+                        <text id="community-label-1" x="110" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                        <text id="community-label-2" x="210" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                        <text id="community-label-3" x="310" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                        <text id="community-label-4" x="410" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                        <text id="community-label-5" x="510" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                        <text id="community-label-6" x="610" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                        <text id="community-label-7" x="710" y="375" class="value-label community-value" text-anchor="middle">0</text>
+                    </svg>
+                </div>
+                
+                <div class="impact-summary">
+                    <div class="summary-stat">
+                        <div class="summary-number" id="total-users">0</div>
+                        <div class="summary-label">Active Users</div>
+                        <div class="summary-description">Total number of registered Alo community members</div>
+                    </div>
+                    <div class="summary-stat highlight">
+                        <div class="summary-number" id="total-saved">0 kg</div>
+                        <div class="summary-label">Total CO₂ Saved</div>
+                        <div class="summary-description">Combined emissions prevented by all users this week</div>
+                    </div>
+                    <div class="summary-stat">
+                        <div class="summary-number" id="avg-per-user">0 kg</div>
+                        <div class="summary-label">Avg. per User</div>
+                        <div class="summary-description">Average CO₂ savings per community member this week</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2 class="cta-title">Ready to Make a Difference?</h2>
+            <div class="cta-buttons">
+                <a href="login.html" class="cta-button cta-primary">Log In</a>
+                <a href="signUp.html" class="cta-button cta-secondary">Sign Up</a>
+            </div>
+            <p class="cta-note">Start your sustainable journey today • It's free! 🌿</p>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">21</div>
+                <div class="stat-label">Eco Challenges</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Growth Levels</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">♾️</div>
+                <div class="stat-label">Impact Potential</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="landing-footer">
+            <p>&copy; 2025 Alo. Making sustainability simple, one challenge at a time.</p>
+            <p class="footer-tagline">🌱 Small actions. Big impact. 🌍</p>
+        </footer>
+    </div>
 </body>
 </html>

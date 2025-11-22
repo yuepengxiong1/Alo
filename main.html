@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>Title</title>
-        <link rel="stylesheet" href="styles.css" />
-        <link rel="stylesheet" href="Global.css">
-        <script type="text/javascript" src="UserAuth.js" defer></script>
-    </head>
-    <body>
-        <script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alo - Main</title>
+    <link rel="stylesheet" href="Global.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="text/javascript" src="UserAuth.js" defer></script>
+    <script type="text/javascript" src="mainPointsHandler.js" defer></script>
+    <script>
         const htmlElement = document.documentElement;
 
         const savedTheme = localStorage.getItem('theme');
@@ -20,79 +20,126 @@
         if (savedContrast === 'true') {
             htmlElement.setAttribute('data-contrast', 'high');
         }
+        
+        const savedFontFamily = localStorage.getItem('fontFamily');
+        if (savedFontFamily && savedFontFamily !== 'default') {
+            htmlElement.setAttribute('data-font-family', savedFontFamily);
+        
+
+        }
+
+        const savedFontColor = localStorage.getItem('fontColor');
+        if (savedFontColor && savedFontColor !== 'default') {
+            htmlElement.setAttribute('data-font-color', savedFontColor);
+         
+        }
+
+        
 
         const savedFontSize = localStorage.getItem('fontSize');
         if (savedFontSize) {
             htmlElement.setAttribute('data-font-size', savedFontSize);
         }
     </script>
-        <div id="wrapperLoggedIn">
-            <div id="headerLoggedIn">
-                <img src="images/aloBanner.png" id="aloBanner">
-            </div>
+</head>
+<body>
+    <!-- Header Section -->
+    <header id="wrapperLoggedIn">
+        <div id="headerLoggedIn">
+            <img src="images/aloFixedBanner.png" id="aloFixedBanner" alt="Alo Banner">
         </div>
-        
-    <div class="nav-bar">
-        <a href="profile.html" class="nav-item">Profile</a>
-        <a href="index.html" class="nav-item">Settings</a>
-        <a class="nav-item" id="logout-button">Log Out</a>
-    </div>
-        
-    <div id="main-grid">
-        
+    </header>
 
-    <div class="row left">
-        <div class="info-box">
-            <label>Level:</label>
-            <label>Plant:</label>
-            <div class="task-list">
-                <p>Accepted Tasks:</p>
-                <ul id="tasks">
-                    <li>Task 1</li>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="main.html" class="nav-item nav-item-current" aria-current="page">Main🌱</a>
+        <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="flights.html" class="nav-item">Flights ✈️</a>
+        <a href="settings.html" class="nav-item">Settings 🛠️</a>
+        <a href="#" class="nav-item" id="logout-button">Log Out</a>
+    </nav>
 
+    <!-- Daily Status Bar -->
+    <section id="daily-status" class="status-bar" aria-label="Daily status">
+        <div class="status-item">
+            <span class="status-label">Daily tasks refresh in</span>
+            <span class="status-value" id="status-countdown">--:--:--</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-label">Last week</span>
+            <span class="status-value" id="status-co2-last-week">0 kg CO₂</span>
+        </div>
+
+        <div class="status-item status-center" aria-live="polite">
+            <span class="status-day" id="status-day-of-week">—</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-label">Today</span>
+            <span class="status-value" id="status-co2-today">0 kg CO₂</span>
+        </div>
+
+        <div class="status-item">
+            <span class="status-label">Weekly avg</span>
+            <span class="status-value" id="status-co2-week-avg">0 kg CO₂</span>
+        </div>
+    </section>
+
+    
+
+    <!-- Main Content Grid -->
+    <main id="main-grid">
+        <!-- Left Column: User Info -->
+        <section class="row left">
+            <div class="info-box">
+                <p><strong>Current Level:</strong> <span id="current-level">1</span></p>
+                <p><strong>Plant:</strong> <span id="plant-stage">Seedling</span></p>
+                <div class="task-list">
+                    <h3>Accepted Tasks:</h3>
+                    <ul id="tasks">
+                        
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Middle Column: Main Image -->
+        <section class="row middle">
+            <div class="image-box">
+                <img id="plant-image" src="/images/levels/Level1.png" alt="Plant at current level">
+            </div>
+        </section>
+
+        <!-- Right Column: Completed Challenges -->
+        <section class="row right">
+            <div class="completed-box">
+                <h3>Last Completed Challenges:</h3>
+                <ul id="completed-box">
+                    
                 </ul>
             </div>
+        </section>
+    </main>
+    <!-- Progress Section -->
+    <section class="progress-section">
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+            <div class="progress-label"></div>
+                <span id="current-points">0</span> / <span id="max-points">50</span> (<span id="progress-percentage">0%</span>)
+            </div>
         </div>
-    </div>
+    </section>
 
-
-    <div class="row middle">
-        <div class="image-box">
-            <img src="/images/defaultImage.png" alt="Placeholder image">
-        </div>
-    </div>
-
-
-    <div class="row right">
-        <div class="completed-box">
-            <h3>Last Completed Challenges</h3>
-            <ul>
-                <li>Challenge 1</li>
-                <li>Challenge 2</li>
-                <li>Challenge 3</li>
-            </ul>
-        </div>
-    </div>
-
-  </div>
-
-
-  <div class="progress-section">
-    <div class="progress-container">
-        <div class="progress-bar"></div>
-    </div>
-  </div>
-
- 
-    <div class="object-list">
-        <h3>Selectable Objects</h3>
-      <ul>
-        <li>Object A</li>
-        <li>Object B</li>
-        <li>Object C</li>
+    <!-- Selectable Objects -->
+    <section class="object-list" id="selectable-objects">
+        <h3>Selectable Tasks</h3>
+        <ul id="object-list">
+            <!-- Tasks will be populated by JavaScript -->
         </ul>
-    </div>
-        <script src="script.js"></script>
-    </body>
-    
+    </section>
+    <style>
+ 
+    </style>
+</body>
 </html>

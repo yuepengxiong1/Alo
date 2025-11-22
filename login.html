@@ -3,7 +3,33 @@
     <head>
         <meta charset="UTF-8" />
         <title>Alo: Log In</title>
+        <link rel="stylesheet" href="Global.css" />
         <link rel="stylesheet" href="styles.css" />
+        <script>
+            // Theme is locked to default (light) - no changes allowed
+            const htmlElement = document.documentElement;
+            htmlElement.removeAttribute('data-theme');
+            
+            const savedContrast = localStorage.getItem('highContrast');
+            if (savedContrast === 'true') {
+                htmlElement.setAttribute('data-contrast', 'high');
+            }
+            
+            const savedFontSize = localStorage.getItem('fontSize');
+            if (savedFontSize) {
+                htmlElement.setAttribute('data-font-size', savedFontSize);
+            }
+            
+            const savedFontFamily = localStorage.getItem('fontFamily');
+            if (savedFontFamily && savedFontFamily !== 'default') {
+                htmlElement.setAttribute('data-font-family', savedFontFamily);
+            }
+            
+            const savedFontColor = localStorage.getItem('fontColor');
+            if (savedFontColor && savedFontColor !== 'default') {
+                htmlElement.setAttribute('data-font-color', savedFontColor);
+            }
+        </script>
         <script type="text/javascript" src="UserAuth.js" defer></script>
     </head>
     <body>
@@ -14,6 +40,7 @@
         </div>
         <div id="loginBody">
             <div id="loginBox">
+                <a href="index.html" class="back-to-index-btn" title="Back to Home">← Back to Home</a>
                 <h1>Welcome to Alo!</h1>
                 <form>
                     <input type="text" id="usernameTextField" name="username" placeholder="Enter Username">
@@ -29,7 +56,7 @@
         </div>
         <section></section>
         <footer>
-            Made by Yuepeng Xiong, August Terrell, Nicholas Perron, Nicholas Lopez
+            Made by Yuepeng Xiong, August Terrell, Nicholas Perron, Johnathan Lopez
         </footer>
     </body>
 </html>

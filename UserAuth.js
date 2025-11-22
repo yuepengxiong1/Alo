@@ -12,7 +12,8 @@ function setCurrentUser(username){
     }
 }
 
-//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), FT = (F)inished (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography
+
+//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week
 function saveData(type, data){
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
@@ -21,7 +22,7 @@ function saveData(type, data){
             for(i = 1; i < type.length ; i++){
                 temp+=type.charAt(i);
             }
-            if(!Number.isNan(parseInt(temp))){
+            if(!Number.isNaN(parseInt(temp))){
                 localStorage.setItem(user + ":Challenge" + temp, data);
                 localStorage.setItem(user +":HighestChallenge",parseInt(temp));
             }else{
@@ -33,18 +34,30 @@ function saveData(type, data){
             for(i = 1; i < type.length ; i++){
                 temp+=type.charAt(i);
             }
-            if(!Number.isNan(parseInt(temp))){
+            if(!Number.isNaN(parseInt(temp))){
                 localStorage.setItem(user + ":Accepted" + temp, data);
                 localStorage.setItem(user + ":HighestAccepted", parseInt(temp));
             }else{
                 console.log("Error: Invalid Challenge Number");
             }
-        }else if(type == "FT"){
-            localStorage.setItem(user + ":FinishedTasks", localStorage.getItem(user + ":CompletedTasks") + data);
+        }else if(type == "CT"){
+            localStorage.setItem(user + ":CompletedTasks", data);
         }else if(type == "LO"){
             localStorage.setItem(user + ":LastOnline", data);
         }else if(type == "PS"){
             localStorage.setItem(user + ":PlantScore", data);
+        }else if(type == "LV"){
+            localStorage.setItem(user + ":Level", data);
+        }else if(type == "TP"){
+            localStorage.setItem(user + ":TotalPoints", data);
+        }else if(type == "PN"){
+            localStorage.setItem(user + ":PointsNeeded", data);
+        }else if(type == "C2T"){
+            localStorage.setItem(user + ":CO2Today", data);
+        }else if(type == "C2W"){
+            localStorage.setItem(user + ":CO2Week", data);
+        }else if(type == "C2L"){
+            localStorage.setItem(user + ":CO2LastWeek", data);
         }else if(type == "DS"){
             localStorage.setItem(user + ":DisplayName", data);
         }else if(type == "BD"){
@@ -59,7 +72,7 @@ function saveData(type, data){
     }
 }
 
-//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), FT = (F)inished (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
+//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
 function loadData(type){  
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
@@ -68,7 +81,7 @@ function loadData(type){
             for(i = 1; i < type.length ; i++){
                 temp+=type.charAt(i);
             }
-            if(!Number.isNan(parseInt(temp))){
+            if(!Number.isNaN(parseInt(temp))){
                 return(localStorage.getItem(user + ":Challenge" + temp));
             }else{
                 console.log("Error: Invalid Challenge Number");
@@ -79,8 +92,8 @@ function loadData(type){
             for(i = 1; i < type.length ; i++){
                 temp+=type.charAt(i);
             }
-            if(!Number.isNan(parseInt(temp))){
-                return(localStorage.getItem(user + ":Accepted" + temp, data));
+            if(!Number.isNaN(parseInt(temp))){
+                return(localStorage.getItem(user + ":Accepted" + temp));
             }else{
                 (console.log("Error: Invalid Challenge Number"));
             }
@@ -90,6 +103,18 @@ function loadData(type){
             return(localStorage.getItem(user + ":LastOnline"));
         }else if(type == "PS"){
             return(localStorage.getItem(user + ":PlantScore"));
+        }else if(type == "LV"){
+            return(localStorage.getItem(user + ":Level"));
+        }else if(type == "TP"){
+            return(localStorage.getItem(user + ":TotalPoints"));
+        }else if(type == "PN"){
+            return(localStorage.getItem(user + ":PointsNeeded"));
+        }else if(type == "C2T"){
+            return(localStorage.getItem(user + ":CO2Today"));
+        }else if(type == "C2W"){
+            return(localStorage.getItem(user + ":CO2Week"));
+        }else if(type == "C2L"){
+            return(localStorage.getItem(user + ":CO2LastWeek"));
         }else if(type == "DS"){
             return(localStorage.getItem(user + ":DisplayName"));
         }else if(type == "BD"){
@@ -97,9 +122,9 @@ function loadData(type){
         }else if(type == "BI"){
             return(localStorage.getItem(user + ":BIo"));
         }else if(type == "HC"){
-            return(localStorage.getItem(user + "HighestChallenge"));
+            return(localStorage.getItem(user + ":HighestChallenge"));
         }else if(type == "HA"){
-            return(localStorage.getItem(user + "HighestAccepted"));
+            return(localStorage.getItem(user + ":HighestAccepted"));
         }else{
             console.log("Error: Invalid Data Type");
         }
@@ -113,6 +138,7 @@ function removeEntry(list , number){
     if(list != 'C' && list != 'A'){
         console.log("Error: Invalid List Selected");
     }else{
+        let user = localStorage.getItem("CurrentUser");
         let listType = "placehold";
         if(list == 'C'){
             listType="Challenge";
@@ -120,13 +146,18 @@ function removeEntry(list , number){
             listType="Accepted";
         }
         
-        localStorage.removeItem(localStorage.getItem("CurrentUser") + ":" + listType + number);
-        for(var i = number+1; i <localStorage.getItem(user + "Highest" + listType) ; i++){
+        localStorage.removeItem(user + ":" + listType + number);
+        for(var i = number+1; i < localStorage.getItem(user + ":Highest" + listType) ; i++){
             localStorage.setItem(user + ":" + listType + (i-1), localStorage.getItem(user + ":" + listType + i));
         }
-        localStorage.removeItem(localStorage.getItem("CurrentUser" + ":" + listType + localStorage.getItem(user + "Highest" + listType)));
-        localStorage.setItem(user + "Highest" + listType, localStorage.getItem(user + "Highest" + listType) - 1);
+        localStorage.removeItem(user + ":" + listType + localStorage.getItem(user + ":Highest" + listType));
+        localStorage.setItem(user + ":Highest" + listType, localStorage.getItem(user + ":Highest" + listType) - 1);
     }
+}
+
+//Clears session-specific data when logging out (does not delete user account, just clears CurrentUser)
+function clearSessionData(){
+    localStorage.removeItem("CurrentUser");
 }
 
 function deleteUser(){
@@ -134,26 +165,34 @@ function deleteUser(){
     localStorage.removeItem(user + ":CompletedTasks");
     localStorage.removeItem(user + ":LastOnline");
     localStorage.removeItem(user + ":PlantScore");
+    localStorage.removeItem(user + ":Level");
+    localStorage.removeItem(user + ":TotalPoints");
+    localStorage.removeItem(user + ":PointsNeeded");
+    localStorage.removeItem(user + ":CO2Today");
+    localStorage.removeItem(user + ":CO2Week");
+    localStorage.removeItem(user + ":CO2LastWeek");
     localStorage.removeItem(user + ":DisplayName");
     localStorage.removeItem(user + ":BirthDay");
     localStorage.removeItem(user + ":BIo");
-    for(i=0 ; i<localStorage.getItem("HighestChallenge") ; i++){
-        localStorage.removeItem(user + ":Challenge" + temp);
+    let highestChallenge = localStorage.getItem(user + ":HighestChallenge");
+    for(i=1 ; i<=highestChallenge ; i++){
+        localStorage.removeItem(user + ":Challenge" + i);
     }
-    for(i=0 ; i<localStorage.getItem("HighestAccepted") ; i++){
-        localStorage.removeItem(user + ":Accepted" + temp);
+    let highestAccepted = localStorage.getItem(user + ":HighestAccepted");
+    for(i=1 ; i<=highestAccepted ; i++){
+        localStorage.removeItem(user + ":Accepted" + i);
     }
-    localStorage.removeItem(user + "HighestChallenge");
-    localStorage.removeItem(user + "HighestAccepted");
+    localStorage.removeItem(user + ":HighestChallenge");
+    localStorage.removeItem(user + ":HighestAccepted");
     localStorage.removeItem(user);
     setCurrentUser(null);
 }
 
 //returns true if the user exists, false otherwise. <Note: this function is case sensitive, so abc123 != ABC123>
 function checkUser(checkName){
-    if(localStorage.getItem(checkUser) == true){
+    if(localStorage.getItem(checkName) == true){
         return(true);
-    }else if(localStorage.getItem(checkUser) != null){
+    }else if(localStorage.getItem(checkName) != null){
         console.log("Warning: Potential Issue With Data Storage; Proceed With Caution");
         return(true);
     }else{
@@ -161,35 +200,60 @@ function checkUser(checkName){
     }
 }
 
+//Returns an array of all registered usernames in the system
+function getAllUsers(){
+    const users = [];
+    const systemKeys = ['CurrentUser', 'theme', 'highContrast', 'fontSize', 'fontFamily', 'fontColor'];
+    
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        
+        // Check if this is a user key (format: "username" = "true")
+        if (key && localStorage.getItem(key) === 'true') {
+            // Skip system keys
+            if (!systemKeys.includes(key)) {
+                users.push(key);
+            }
+        }
+    }
+    
+    return users;
+}
+
 //Outputs the current user's data as a string to be saved externally <Note: bad things may happen if attempting to run without an active user> 
 function exportCurrentUser(){
     let dataString = "";
     let user = localStorage.getItem("CurrentUser");
-    let highestChallenge = localStorage.getItem(user + "HighestChallenge");
-    let highestAccepted = localStorage.getItem(user + "HighestAccepted");
+    let highestChallenge = localStorage.getItem(user + ":HighestChallenge");
+    let highestAccepted = localStorage.getItem(user + ":HighestAccepted");
     
     dataString = user + "|" + highestChallenge + "|";
     
     for( i = 1; i <= highestChallenge; i++){
-        let temp = localStorage.getItem(user + ":HighestChallenge" + i);
+        let temp = localStorage.getItem(user + ":Challenge" + i);
         dataString += (temp + "|");
     }
     
     dataString += (highestAccepted + "|");
     
     for( i = 1; i <= highestAccepted; i++){
-        let temp = localStorage.getItem(user + ":HighestAccepted" + i);
+        let temp = localStorage.getItem(user + ":Accepted" + i);
         dataString += (temp + "|");
     }
     
-    let finishedTasks = localStorage.getItem(user + ":FinishedTasks");
     let lastOnline = localStorage.getItem(user + ":LastOnline");
     let plantScore = localStorage.getItem(user + ":PlantScore");
+    let level = localStorage.getItem(user + ":Level");
+    let totalPoints = localStorage.getItem(user + ":TotalPoints");
+    let pointsNeeded = localStorage.getItem(user + ":PointsNeeded");
+    let co2Today = localStorage.getItem(user + ":CO2Today");
+    let co2Week = localStorage.getItem(user + ":CO2Week");
+    let co2LastWeek = localStorage.getItem(user + ":CO2LastWeek");
     let displayName = localStorage.getItem(user + ":DisplayName");
     let birthDay = localStorage.getItem(user + ":BirthDay");
-    let bio = localStorage.getItem(user + "BIo");
+    let bio = localStorage.getItem(user + ":BIo");
     
-    dataString += (finishedTasks + "|" + lastOnline + "|" + plantScore + "|" + displayName + "|" + birthDay + "|" + bio + "|");
+    dataString += (lastOnline + "|" + plantScore + "|" + level + "|" + totalPoints + "|" + pointsNeeded + "|" + co2Today + "|" + co2Week + "|" + co2LastWeek + "|" + displayName + "|" + birthDay + "|" + bio + "|");
     
     return(dataString);
 }
@@ -199,9 +263,14 @@ function importUser(dataString){
     let username = "";
     let highestChallenge = "";
     let highestAvailable = "";
-    let finishedTasks = "";
     let lastOnline = "";
     let plantScore = "";
+    let level = "";
+    let totalPoints = "";
+    let pointsNeeded = "";
+    let co2Today = "";
+    let co2Week = "";
+    let co2LastWeek = "";
     let displayName = "";
     let birthDay = "";
     let bio = "";
@@ -215,6 +284,7 @@ function importUser(dataString){
     }
     
     localStorage.setItem(username, true);
+    localStorage.setItem("CurrentUser", username);
     index++;
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
@@ -228,11 +298,13 @@ function importUser(dataString){
         highestAvailable = 0;
     }
     
+    localStorage.setItem(username + ":HighestChallenge", highestAvailable);
     
     for( i = 1; i <= parseInt(highestAvailable, 10); i++ ){
         let temp = "";
         while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);
+            index++;
         }
         index++;
         localStorage.setItem(username + ":Challenge" + i, temp);
@@ -249,25 +321,18 @@ function importUser(dataString){
     }
     
     index++;
-    localStorage.setItem(username + "highestAccepted", highestChallenge);
+    localStorage.setItem(username + ":HighestAccepted", highestChallenge);
     for( i = 1; i <= parseInt(highestChallenge, 10); i++ ){
         let temp = "";
         while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);
+            index++;
         }
         index++;
         localStorage.setItem(username + ":Accepted" + i, temp);
     }
     
     index++;
-    
-    while(dataString.charAt(index) != '|'){
-        finishedTasks += dataString.charAt(index);
-        index++;
-    }
-    localStorage.setItem(username+ ":FinishedTasks", finishedTasks);
-    index++;
-    
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         lastOnline += dataString.charAt(index);
@@ -283,6 +348,47 @@ function importUser(dataString){
     localStorage.setItem(username + ":PlantScore", plantScore);
     index++;
     
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        level += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":Level", level);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        totalPoints += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":TotalPoints", totalPoints);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        pointsNeeded += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":PointsNeeded", pointsNeeded);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        co2Today += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":CO2Today", co2Today);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        co2Week += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":CO2Week", co2Week);
+    index++;
+    
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+        co2LastWeek += dataString.charAt(index);
+        index++;
+    }
+    localStorage.setItem(username + ":CO2LastWeek", co2LastWeek);
+    index++;
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         displayName += dataString.charAt(index);
@@ -379,8 +485,8 @@ var importPopup = function(){
     let importData = window.prompt("Please enter a valid user data string:", "");
     if(importData != null){
         importUser(importData);
+        window.location.href = "./main.html";
     }
-    
 };
 
 var exportPopup = function(){
