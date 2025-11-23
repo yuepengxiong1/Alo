@@ -647,7 +647,7 @@ html {
     max-height: var(--img-max-h, 50vh);
     min-width: var(--img-min-w, 220px);
     min-height: var(--img-min-h, 160px);
-    object-fit: cover;
+    object-fit: contain;
     object-position: var(--img-focus, 50% 50%);
     display: block;
     transition: filter 0.2s ease;

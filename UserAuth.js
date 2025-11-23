@@ -64,8 +64,10 @@ function saveData(type, data){
             localStorage.setItem(user + ":BirthDay", data);
         }else if(type == "BI"){
             localStorage.setItem(user + ":BIo", data);
+        }else if(type == "PF"){
+            localStorage.setItem(user + ":ProfilePic", data);
         }else{
-            console.log("Error: Invalid Data Type");
+        console.log("Error: Invalid Data Type");
         }
     }else{
         console.log("Error: Current User Undefined");
@@ -121,6 +123,8 @@ function loadData(type){
             return(localStorage.getItem(user + ":BirthDay"));
         }else if(type == "BI"){
             return(localStorage.getItem(user + ":BIo"));
+        }else if(type == "PF"){
+            return(localStorage.getItem(user + ":ProfilePic"));
         }else if(type == "HC"){
             return(localStorage.getItem(user + ":HighestChallenge"));
         }else if(type == "HA"){
@@ -174,6 +178,7 @@ function deleteUser(){
     localStorage.removeItem(user + ":DisplayName");
     localStorage.removeItem(user + ":BirthDay");
     localStorage.removeItem(user + ":BIo");
+    localStorage.removeItem(user + ":ProfilePic");
     let highestChallenge = localStorage.getItem(user + ":HighestChallenge");
     for(i=1 ; i<=highestChallenge ; i++){
         localStorage.removeItem(user + ":Challenge" + i);
@@ -252,8 +257,9 @@ function exportCurrentUser(){
     let displayName = localStorage.getItem(user + ":DisplayName");
     let birthDay = localStorage.getItem(user + ":BirthDay");
     let bio = localStorage.getItem(user + ":BIo");
+    let profilePic = localStorage.getItem(user + ":ProfilePic");
     
-    dataString += (lastOnline + "|" + plantScore + "|" + level + "|" + totalPoints + "|" + pointsNeeded + "|" + co2Today + "|" + co2Week + "|" + co2LastWeek + "|" + displayName + "|" + birthDay + "|" + bio + "|");
+    dataString += (lastOnline + "|" + plantScore + "|" + level + "|" + totalPoints + "|" + pointsNeeded + "|" + co2Today + "|" + co2Week + "|" + co2LastWeek + "|" + displayName + "|" + birthDay + "|" + bio + "|" + profilePic + "|");
     
     return(dataString);
 }
@@ -274,6 +280,7 @@ function importUser(dataString){
     let displayName = "";
     let birthDay = "";
     let bio = "";
+    let profilePic = "";
     
     let index = 0;
     
@@ -332,7 +339,7 @@ function importUser(dataString){
         localStorage.setItem(username + ":Accepted" + i, temp);
     }
     
-    index++;
+    
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
         lastOnline += dataString.charAt(index);
@@ -412,6 +419,12 @@ function importUser(dataString){
     }
     localStorage.setItem(username + ":BIo", bio);
     index++;
+
+    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
+    profilePic += dataString.charAt(index);
+    index++;
+    }
+    localStorage.setItem(username + ":ProfilePic", profilePic);
     
 }
 
@@ -490,7 +503,12 @@ var importPopup = function(){
 };
 
 var exportPopup = function(){
-    window.alert(exportCurrentUser());
+    const exportString = exportCurrentUser();
+    navigator.clipboard.writeText(exportString).then(() => {
+        window.alert("Export data copied to clipboard!");
+    }).catch(err => {
+        window.alert("Failed to copy. Here's your data:\n" + exportString);
+    });
 };
 
 //Once a page is fully loaded, add event listeners for sign-up, log-in, and user deletion buttons if they are loaded on the page in question

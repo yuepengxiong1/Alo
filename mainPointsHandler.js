@@ -64,7 +64,28 @@ document.addEventListener('DOMContentLoaded', function() {
         const shuffled = arr.slice().sort(() => 0.5 - Math.random());
         return shuffled.slice(0, count);
     }
-
+    //difficulty settings
+    function applyDailyPenalty() {
+        const today = new Date().toISOString().split('T')[0];
+        const lastPenaltyDate = localStorage.getItem('LP');
+    
+        if (lastPenaltyDate === today) {
+            return;
+        }
+    
+        const difficulty = localStorage.getItem('difficulty') || 'normal';
+    
+        let penalty = 5;
+        if (difficulty === 'hard') {
+            penalty = 15;
+        } else if (difficulty === 'expert') {
+            penalty = 25;
+        }
+    
+        currentPoints = Math.max(0, currentPoints - penalty);
+        saveData('PS', String(currentPoints));
+        localStorage.setItem('LP', today);
+    }
     // ============================================================================
     // CO2 TRACKING MODULE
     // ============================================================================
@@ -554,6 +575,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Load saved data
     loadSavedData();
+
+    //daily point loss
+    applyDailyPenalty();
 
     const selectedTasks = getRandomTasks(allTasks, 10);
     selectedTasks.forEach(task => {
