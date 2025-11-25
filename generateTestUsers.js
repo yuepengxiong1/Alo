@@ -173,7 +173,7 @@ function clearTestUsers() {
             const dataKeys = [
                 `:DisplayName`, `:BirthDay`, `:BIo`, `:Level`, `:PlantScore`,
                 `:TotalPoints`, `:PointsNeeded`, `:CompletedTasks`, `:CO2Today`,
-                `:CO2Week`, `:CO2LastWeek`, `:LastOnline`, `:HighestChallenge`, `:HighestAccepted`
+                `:CO2Week`, `:CO2LastWeek`, `:LastOnline`, `:HighestAccepted`
             ];
             
             dataKeys.forEach(suffix => {

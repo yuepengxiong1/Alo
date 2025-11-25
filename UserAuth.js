@@ -13,32 +13,20 @@ function setCurrentUser(username){
 }
 
 
-//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week
+//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: ACx standing for (AC)cepted(x) where x is the task number, CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week
 function saveData(type, data){
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
-        if(type.charAt(0)=="C"){
+        if(type.startsWith("AC")){
             let temp = "";
-            for(i = 1; i < type.length ; i++){
-                temp+=type.charAt(i);
-            }
-            if(!Number.isNaN(parseInt(temp))){
-                localStorage.setItem(user + ":Challenge" + temp, data);
-                localStorage.setItem(user +":HighestChallenge",parseInt(temp));
-            }else{
-                console.log("Error: Invalid Challenge Number");
-            }
-            
-        }else if(type.charAt(0)=="A"){
-            let temp = "";
-            for(i = 1; i < type.length ; i++){
+            for(i = 2; i < type.length ; i++){
                 temp+=type.charAt(i);
             }
             if(!Number.isNaN(parseInt(temp))){
                 localStorage.setItem(user + ":Accepted" + temp, data);
                 localStorage.setItem(user + ":HighestAccepted", parseInt(temp));
             }else{
-                console.log("Error: Invalid Challenge Number");
+                console.log("Error: Invalid Accepted Task Number");
             }
         }else if(type == "CT"){
             localStorage.setItem(user + ":CompletedTasks", data);
@@ -74,30 +62,19 @@ function saveData(type, data){
     }
 }
 
-//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: The data types are as follows: Cx standing for (C)allenge(x) where x is the challenge number, Ax follows a similar pattern standing for (A)ccepted(x), CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week. Additionally, HC and HA are for (H)ighest(C)hallenge and (H)ighest(A)ccepted which are the highest number each are indexed at
+//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: ACx standing for (AC)cepted(x) where x is the task number, CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week. Additionally, HA is for (H)ighest(A)ccepted which is the highest number accepted tasks are indexed at
 function loadData(type){  
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
-        if(type.charAt(0)=="C"){
+        if(type.startsWith("AC")){
             let temp = "";
-            for(i = 1; i < type.length ; i++){
-                temp+=type.charAt(i);
-            }
-            if(!Number.isNaN(parseInt(temp))){
-                return(localStorage.getItem(user + ":Challenge" + temp));
-            }else{
-                console.log("Error: Invalid Challenge Number");
-            }
-            
-        }else if(type.charAt(0)=="A"){
-            let temp = "";
-            for(i = 1; i < type.length ; i++){
+            for(i = 2; i < type.length ; i++){
                 temp+=type.charAt(i);
             }
             if(!Number.isNaN(parseInt(temp))){
                 return(localStorage.getItem(user + ":Accepted" + temp));
             }else{
-                (console.log("Error: Invalid Challenge Number"));
+                (console.log("Error: Invalid Accepted Task Number"));
             }
         }else if(type == "CT"){
             return(localStorage.getItem(user + ":CompletedTasks"));
@@ -125,8 +102,6 @@ function loadData(type){
             return(localStorage.getItem(user + ":BIo"));
         }else if(type == "PF"){
             return(localStorage.getItem(user + ":ProfilePic"));
-        }else if(type == "HC"){
-            return(localStorage.getItem(user + ":HighestChallenge"));
         }else if(type == "HA"){
             return(localStorage.getItem(user + ":HighestAccepted"));
         }else{
@@ -137,18 +112,13 @@ function loadData(type){
     }
 }
 
-//Removes the designated item from the specified list, lists are (C)hallenges and (A)ccepted, keep in mind that the challenge lists are indexed at 1 as the start
+//Removes the designated item from the specified list, only (AC)cepted tasks are supported, indexed starting at 1
 function removeEntry(list , number){
-    if(list != 'C' && list != 'A'){
+    if(list != 'AC'){
         console.log("Error: Invalid List Selected");
     }else{
         let user = localStorage.getItem("CurrentUser");
-        let listType = "placehold";
-        if(list == 'C'){
-            listType="Challenge";
-        }else{
-            listType="Accepted";
-        }
+        let listType = "Accepted";
         
         localStorage.removeItem(user + ":" + listType + number);
         for(var i = number+1; i < localStorage.getItem(user + ":Highest" + listType) ; i++){
@@ -179,15 +149,10 @@ function deleteUser(){
     localStorage.removeItem(user + ":BirthDay");
     localStorage.removeItem(user + ":BIo");
     localStorage.removeItem(user + ":ProfilePic");
-    let highestChallenge = localStorage.getItem(user + ":HighestChallenge");
-    for(i=1 ; i<=highestChallenge ; i++){
-        localStorage.removeItem(user + ":Challenge" + i);
-    }
     let highestAccepted = localStorage.getItem(user + ":HighestAccepted");
     for(i=1 ; i<=highestAccepted ; i++){
         localStorage.removeItem(user + ":Accepted" + i);
     }
-    localStorage.removeItem(user + ":HighestChallenge");
     localStorage.removeItem(user + ":HighestAccepted");
     localStorage.removeItem(user);
     setCurrentUser(null);
@@ -229,17 +194,9 @@ function getAllUsers(){
 function exportCurrentUser(){
     let dataString = "";
     let user = localStorage.getItem("CurrentUser");
-    let highestChallenge = localStorage.getItem(user + ":HighestChallenge");
     let highestAccepted = localStorage.getItem(user + ":HighestAccepted");
     
-    dataString = user + "|" + highestChallenge + "|";
-    
-    for( i = 1; i <= highestChallenge; i++){
-        let temp = localStorage.getItem(user + ":Challenge" + i);
-        dataString += (temp + "|");
-    }
-    
-    dataString += (highestAccepted + "|");
+    dataString = user + "|" + highestAccepted + "|";
     
     for( i = 1; i <= highestAccepted; i++){
         let temp = localStorage.getItem(user + ":Accepted" + i);
@@ -267,8 +224,7 @@ function exportCurrentUser(){
 //Creates or overwrites user data based on the inputted string <Note: a warning to the user is recommended about the potential of overwritten data>
 function importUser(dataString){
     let username = "";
-    let highestChallenge = "";
-    let highestAvailable = "";
+    let highestAccepted = "";
     let lastOnline = "";
     let plantScore = "";
     let level = "";
@@ -295,41 +251,17 @@ function importUser(dataString){
     index++;
     
     while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
-        highestAvailable += dataString.charAt(index);
-        index++;
-    }
-    index++;
-    
-    
-    if(highestAvailable == "null"){
-        highestAvailable = 0;
-    }
-    
-    localStorage.setItem(username + ":HighestChallenge", highestAvailable);
-    
-    for( i = 1; i <= parseInt(highestAvailable, 10); i++ ){
-        let temp = "";
-        while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
-            temp += dataString.charAt(index);
-            index++;
-        }
-        index++;
-        localStorage.setItem(username + ":Challenge" + i, temp);
-    }
-    
-    
-    while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
-        highestChallenge += dataString.charAt(index);
+        highestAccepted += dataString.charAt(index);
         index++;
     }
     
-    if(highestChallenge == "null"){
-        highestChallenge = 0;
+    if(highestAccepted == "null"){
+        highestAccepted = 0;
     }
     
     index++;
-    localStorage.setItem(username + ":HighestAccepted", highestChallenge);
-    for( i = 1; i <= parseInt(highestChallenge, 10); i++ ){
+    localStorage.setItem(username + ":HighestAccepted", highestAccepted);
+    for( i = 1; i <= parseInt(highestAccepted, 10); i++ ){
         let temp = "";
         while(dataString.charAt(index) != '|' && dataString.charAt(index) != ""){
             temp += dataString.charAt(index);

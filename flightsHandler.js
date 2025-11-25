@@ -225,13 +225,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================================================
     let allFlights = generateFlights(20);
     let filteredFlights = [...allFlights];
+    let customFlights = []; // Store user-added custom flights
 
     const filters = {
         airlines: [],
         stops: null,
         times: [],
         maxPrice: 2000,
-        eco: 'all'
+        eco: 'all',
+        departureAirport: '' // Filter by selected departure airport
     };
 
     // ============================================================================
@@ -240,6 +242,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const flightList = document.getElementById('flight-list');
     const priceRange = document.getElementById('flight-filter-price-range');
     const priceValue = document.getElementById('flight-filter-price-value');
+    const departureAirportSelect = document.getElementById('departure-airport');
+    const customFlightForm = document.getElementById('custom-flight-form');
 
     // ============================================================================
     // RENDER FUNCTIONS
@@ -406,16 +410,17 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        // Sort by eco-efficiency (emissions) and price
+        // Sort alphabetically by airline name (provider)
         const sorted = [...filteredFlights].sort((a, b) => {
-            if (filters.eco !== 'all') {
-                return a.emissions - b.emissions;
-            }
-            return a.price - b.price;
+            return a.provider.localeCompare(b.provider);
         });
 
         sorted.forEach(flight => {
             const card = createFlightCard(flight);
+            // Add user-added class if this is a custom flight
+            if (flight.isCustom) {
+                card.classList.add('user-added');
+            }
             flightList.insertBefore(card, flightList.querySelector('#flight-card-template'));
         });
     }
@@ -424,7 +429,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // FILTER LOGIC
     // ============================================================================
     function applyFilters() {
-        filteredFlights = allFlights.filter(flight => {
+        // Combine generated flights and custom flights
+        const combinedFlights = [...allFlights, ...customFlights];
+        
+        filteredFlights = combinedFlights.filter(flight => {
+            // Departure airport filter
+            if (filters.departureAirport && flight.from !== filters.departureAirport) {
+                return false;
+            }
+            
             // Airline filter
             if (filters.airlines.length > 0 && !filters.airlines.includes(flight.providerCode)) {
                 return false;
@@ -513,10 +526,130 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Departure airport filter
+    if (departureAirportSelect) {
+        departureAirportSelect.addEventListener('change', function() {
+            filters.departureAirport = this.value;
+            applyFilters();
+        });
+    }
+
+    // Custom flight form submission
+    if (customFlightForm) {
+        customFlightForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const airline = document.getElementById('custom-airline').value;
+            const flightNumber = document.getElementById('custom-flight-number').value;
+            const aircraft = document.getElementById('custom-aircraft').value;
+            const fromCode = document.getElementById('custom-from').value;
+            const toCode = document.getElementById('custom-to').value;
+            const departureTime = document.getElementById('custom-departure-time').value;
+            const durationHours = parseInt(document.getElementById('custom-duration-hours').value);
+            const durationMinutes = parseInt(document.getElementById('custom-duration-minutes').value);
+            const stops = parseInt(document.getElementById('custom-stops').value);
+            const price = parseInt(document.getElementById('custom-price').value);
+            
+            // Get airport details
+            const fromAirport = usAirports.find(a => a.code === fromCode);
+            const toAirport = usAirports.find(a => a.code === toCode);
+            
+            if (!fromAirport || !toAirport) {
+                alert('Invalid airport selection');
+                return;
+            }
+            
+            // Calculate distance and emissions
+            const distance = Math.round(calculateDistance(fromCode, toCode));
+            const emissions = calculateEmissions(distance, stops);
+            
+            // Calculate arrival time
+            const totalMinutes = (durationHours * 60) + durationMinutes;
+            const arrivalTime = calculateArrivalTime(departureTime, totalMinutes);
+            
+            // Determine time category
+            let timeCategory = 'morning';
+            if (departureTime.includes('PM')) {
+                const hour = parseInt(departureTime.split(':')[0]);
+                if (hour >= 5 && hour < 9) timeCategory = 'evening';
+                else if (hour >= 9 || hour === 12) timeCategory = 'night';
+                else timeCategory = 'afternoon';
+            }
+            
+            // Create custom flight object
+            const customFlight = {
+                id: 'custom-' + Date.now(),
+                provider: airline,
+                providerCode: flightNumber.substring(0, 2).toUpperCase(),
+                flightNumber: flightNumber,
+                aircraft: aircraft,
+                from: fromCode,
+                fromCity: fromAirport.city,
+                fromName: fromAirport.name,
+                to: toCode,
+                toCity: toAirport.city,
+                toName: toAirport.name,
+                departureTime: departureTime,
+                arrivalTime: arrivalTime,
+                duration: `${durationHours}h ${durationMinutes}m`,
+                distance: distance,
+                stops: stops,
+                layovers: [],
+                emissions: emissions,
+                price: price,
+                departureTimeCategory: timeCategory,
+                isCustom: true
+            };
+            
+            // Add to custom flights array
+            customFlights.push(customFlight);
+            
+            // Reset form
+            customFlightForm.reset();
+            
+            // Show success message
+            alert(`✅ Flight ${flightNumber} added successfully!\n\nYour custom flight will appear in the flight list with a special highlight.`);
+            
+            // Re-apply filters to show new flight
+            applyFilters();
+        });
+    }
+
     // ============================================================================
     // FLIGHT SELECTION & CO2 TRACKING
     // ============================================================================
     function handleFlightSelect(flight) {
+        // Prompt for departure date only
+        const today = new Date();
+        const dateStr = today.toISOString().split('T')[0];
+        
+        const departureDate = prompt(`When is your flight departing?\n\nEnter date (YYYY-MM-DD):`, dateStr);
+        if (!departureDate) return;
+        
+        // Convert flight's departure time (e.g., "8:30 AM") to 24-hour format
+        function convertTo24Hour(time12h) {
+            const [time, period] = time12h.split(' ');
+            let [hours, minutes] = time.split(':').map(Number);
+            
+            if (period === 'PM' && hours !== 12) hours += 12;
+            if (period === 'AM' && hours === 12) hours = 0;
+            
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        }
+        
+        const time24h = convertTo24Hour(flight.departureTime);
+        
+        // Create departure datetime using flight's scheduled time
+        const departureDateTime = new Date(`${departureDate}T${time24h}:00`);
+        if (isNaN(departureDateTime.getTime())) {
+            alert('Invalid date. Please try again.');
+            return;
+        }
+        
+        // Calculate arrival datetime
+        const durationMinutes = parseInt(flight.duration.split('h')[0]) * 60 + parseInt(flight.duration.split('h')[1].trim().split('m')[0]);
+        const arrivalDateTime = new Date(departureDateTime.getTime() + durationMinutes * 60000);
+        
         const confirmation = `
 ╔════════════════════════════════════════════════════╗
 ║           FLIGHT CONFIRMATION                      ║
@@ -525,11 +658,11 @@ document.addEventListener('DOMContentLoaded', function() {
 ║ Airline: ${flight.provider.padEnd(39)} ║
 ║ Aircraft: ${flight.aircraft.padEnd(38)} ║
 ╠════════════════════════════════════════════════════╣
-║ Departure: ${flight.departureTime.padEnd(37)} ║
+║ Departure: ${departureDateTime.toLocaleString().padEnd(37)} ║
 ║   ${flight.fromCity} (${flight.from})${' '.repeat(43 - flight.fromCity.length - flight.from.length)}║
 ║   ${flight.fromName.padEnd(47)}║
 ║                                                    ║
-║ Arrival: ${flight.arrivalTime.padEnd(39)} ║
+║ Arrival: ${arrivalDateTime.toLocaleString().padEnd(39)} ║
 ║   ${flight.toCity} (${flight.to})${' '.repeat(43 - flight.toCity.length - flight.to.length)}║
 ║   ${flight.toName.padEnd(47)}║
 ╠════════════════════════════════════════════════════╣
@@ -540,51 +673,40 @@ ${flight.layovers.length > 0 ? `║ Layovers: ${flight.layovers.join(', ').padEn
 ║ Price: $${String(flight.price).padEnd(42)} ║
 ║ ⚠️  CO₂ Emissions: ${flight.emissions} kg CO₂e${' '.repeat(29 - String(flight.emissions).length)}║
 ╠════════════════════════════════════════════════════╣
-║ This flight will add ${flight.emissions} kg CO₂ to your daily  ║
-║ carbon footprint. Choose wisely! 🌍                ║
+║ This flight will be scheduled for the selected    ║
+║ date and will appear in your calendar. 🗓️          ║
+║ It will auto-complete when the flight is over.    ║
 ╚════════════════════════════════════════════════════╝
 
 Accept this flight?
         `.trim();
 
         if (confirm(confirmation)) {
-            // Add CO2 to daily tracking
-            let co2Today = Number(loadData("C2T") || 0);
-            co2Today += flight.emissions;
-            saveData("C2T", String(co2Today));
-
-            // Update weekly array
-            try {
-                let weekArr = [];
-                const raw = loadData("C2W");
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        weekArr = parsed;
-                    }
-                }
-
-                if (weekArr.length === 0) {
-                    weekArr = [co2Today];
-                } else {
-                    weekArr[0] = co2Today;
-                }
-
-                saveData("C2W", JSON.stringify(weekArr));
-            } catch (e) {
-                console.error("Error updating weekly CO2:", e);
-            }
-
-            // Trigger storage event to update status bar
-            window.dispatchEvent(new StorageEvent('storage', {
-                key: 'co2Today',
-                newValue: String(co2Today)
-            }));
-
-            alert(`✈️ Flight booked successfully!\n\n${flight.emissions} kg CO₂ has been added to your daily carbon footprint.\n\nYou can track your progress on the main page.`);
+            // Schedule flight to calendar
+            const scheduledFlights = JSON.parse(localStorage.getItem('scheduledFlights') || '[]');
+            const scheduledFlight = {
+                id: 'flight_' + Date.now(),
+                flightNumber: flight.flightNumber,
+                provider: flight.provider,
+                from: flight.from,
+                fromCity: flight.fromCity,
+                to: flight.to,
+                toCity: flight.toCity,
+                departureDateTime: departureDateTime.toISOString(),
+                arrivalDateTime: arrivalDateTime.toISOString(),
+                duration: flight.duration,
+                emissions: flight.emissions,
+                price: flight.price,
+                status: 'scheduled'
+            };
             
-            // Redirect to main page
-            window.location.href = './main.html';
+            scheduledFlights.push(scheduledFlight);
+            localStorage.setItem('scheduledFlights', JSON.stringify(scheduledFlights));
+
+            alert(`✈️ Flight scheduled successfully!\n\nDeparture: ${departureDateTime.toLocaleString()}\nArrival: ${arrivalDateTime.toLocaleString()}\n\nThis flight will appear in your calendar and automatically move to your tasks on the departure date.\n\n${flight.emissions} kg CO₂ will be tracked when the flight is completed.`);
+            
+            // Redirect to dashboard
+            window.location.href = './dashboard.html';
         }
     }
 
