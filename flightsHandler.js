@@ -726,16 +726,19 @@ Accept this flight?
         `.trim();
 
         if (confirm(confirmation)) {
-            // Schedule flight to calendar
-            const scheduledFlights = JSON.parse(localStorage.getItem('scheduledFlights') || '[]');
+            // Schedule flight to calendar using user-specific storage
+            const scheduledFlightsData = loadData('SF') || '[]';
+            const scheduledFlights = JSON.parse(scheduledFlightsData);
             const scheduledFlight = {
                 id: 'flight_' + Date.now(),
                 flightNumber: flight.flightNumber,
                 provider: flight.provider,
                 from: flight.from,
                 fromCity: flight.fromCity,
+                fromName: flight.fromName,
                 to: flight.to,
                 toCity: flight.toCity,
+                toName: flight.toName,
                 departureDateTime: departureDateTime.toISOString(),
                 arrivalDateTime: arrivalDateTime.toISOString(),
                 duration: flight.duration,
@@ -745,7 +748,7 @@ Accept this flight?
             };
             
             scheduledFlights.push(scheduledFlight);
-            localStorage.setItem('scheduledFlights', JSON.stringify(scheduledFlights));
+            saveData('SF', JSON.stringify(scheduledFlights));
 
             alert(`✈️ Flight scheduled successfully!\n\nDeparture: ${departureDateTime.toLocaleString()}\nArrival: ${arrivalDateTime.toLocaleString()}\n\nThis flight will appear in your calendar and automatically move to your tasks on the departure date.\n\n${flight.emissions} kg CO₂ will be tracked when the flight is completed.`);
             

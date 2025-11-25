@@ -13,7 +13,7 @@ function setCurrentUser(username){
 }
 
 
-//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: ACx standing for (AC)cepted(x) where x is the task number, CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week
+//Requires inputs of a two character type, as well as the data to be stored. The data types are as follows: ACx standing for (AC)cepted(x) where x is the task number, CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week, SF = (S)cheduled (F)lights
 function saveData(type, data){
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
@@ -54,6 +54,8 @@ function saveData(type, data){
             localStorage.setItem(user + ":BIo", data);
         }else if(type == "PF"){
             localStorage.setItem(user + ":ProfilePic", data);
+        }else if(type == "SF"){
+            localStorage.setItem(user + ":ScheduledFlights", data);
         }else{
         console.log("Error: Invalid Data Type");
         }
@@ -62,7 +64,7 @@ function saveData(type, data){
     }
 }
 
-//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: ACx standing for (AC)cepted(x) where x is the task number, CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week. Additionally, HA is for (H)ighest(A)ccepted which is the highest number accepted tasks are indexed at
+//Retrieves the specified data from local storage. As with saveData(), the data types are as follows: ACx standing for (AC)cepted(x) where x is the task number, CT = (C)ompleted (T)asks, LO = (L)ast (O)nline, PS = (P)lant (S)core, LV = (L)e(V)el, TP = (T)otal (P)oints, PN = (P)oints (N)eeded, DS = (D)isplay (N)ame, BD = (B)irth (D)ate, BI = (Bi)ography, C2T = (CO2) (T)oday, C2W = (CO2) (W)eek, C2L = (CO2) (L)ast Week, SF = (S)cheduled (F)lights. Additionally, HA is for (H)ighest(A)ccepted which is the highest number accepted tasks are indexed at
 function loadData(type){  
     let user = localStorage.getItem("CurrentUser");
     if(user != null){
@@ -104,6 +106,8 @@ function loadData(type){
             return(localStorage.getItem(user + ":ProfilePic"));
         }else if(type == "HA"){
             return(localStorage.getItem(user + ":HighestAccepted"));
+        }else if(type == "SF"){
+            return(localStorage.getItem(user + ":ScheduledFlights"));
         }else{
             console.log("Error: Invalid Data Type");
         }
@@ -149,6 +153,7 @@ function deleteUser(){
     localStorage.removeItem(user + ":BirthDay");
     localStorage.removeItem(user + ":BIo");
     localStorage.removeItem(user + ":ProfilePic");
+    localStorage.removeItem(user + ":ScheduledFlights");
     let highestAccepted = localStorage.getItem(user + ":HighestAccepted");
     for(i=1 ; i<=highestAccepted ; i++){
         localStorage.removeItem(user + ":Accepted" + i);

@@ -128,8 +128,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function getEventsForMonth(year, month) {
         const events = {};
         
-        // Get scheduled flights
-        const flights = JSON.parse(localStorage.getItem('scheduledFlights') || '[]');
+        // Get scheduled flights from user-specific storage
+        const flightsData = loadData('SF') || '[]';
+        const flights = JSON.parse(flightsData);
         flights.forEach(flight => {
             const flightDate = new Date(flight.departureDateTime);
             if (flightDate.getFullYear() === year && flightDate.getMonth() === month) {
@@ -155,7 +156,8 @@ document.addEventListener('DOMContentLoaded', function() {
         upcomingList.innerHTML = '';
         
         const now = new Date();
-        const flights = JSON.parse(localStorage.getItem('scheduledFlights') || '[]');
+        const flightsData = loadData('SF') || '[]';
+        const flights = JSON.parse(flightsData);
         
         // Filter and sort upcoming flights
         const upcomingFlights = flights
@@ -311,7 +313,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================================================
     
     function checkFlightTasks() {
-        const scheduledFlights = JSON.parse(localStorage.getItem('scheduledFlights') || '[]');
+        const flightsData = loadData('SF') || '[]';
+        const scheduledFlights = JSON.parse(flightsData);
         const now = new Date();
         
         scheduledFlights.forEach(flight => {
