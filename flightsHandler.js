@@ -163,6 +163,15 @@ document.addEventListener('DOMContentLoaded', function() {
         return aircraft[Math.floor(Math.random() * aircraft.length)];
     }
 
+    function generateFlightDate() {
+        // Generate random date within next 60 days
+        const today = new Date();
+        const randomDays = Math.floor(Math.random() * 60);
+        const flightDate = new Date(today);
+        flightDate.setDate(today.getDate() + randomDays);
+        return flightDate.toISOString().split('T')[0]; // YYYY-MM-DD format
+    }
+
     function generateFlights(count = 15) {
         const flights = [];
         for (let i = 0; i < count; i++) {
@@ -187,6 +196,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // Random departure time category
             const timeCategories = ['morning', 'afternoon', 'evening', 'night'];
             const departureTimeCategory = timeCategories[Math.floor(Math.random() * timeCategories.length)];
+            
+            // Generate flight date
+            const flightDate = generateFlightDate();
             const departureTime = generateDepartureTime(departureTimeCategory);
             const durationMinutes = calculateDuration(distance, stops);
             const arrivalTime = calculateArrivalTime(departureTime, durationMinutes);
@@ -233,7 +245,8 @@ document.addEventListener('DOMContentLoaded', function() {
         times: [],
         maxPrice: 2000,
         eco: 'all',
-        departureAirport: '' // Filter by selected departure airport
+        departureAirport: '', // Filter by selected departure airport
+        departureDate: '' // Filter by specific departure date
     };
 
     // ============================================================================
@@ -243,6 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const priceRange = document.getElementById('flight-filter-price-range');
     const priceValue = document.getElementById('flight-filter-price-value');
     const departureAirportSelect = document.getElementById('departure-airport');
+    const departureDateFilter = document.getElementById('departure-date-filter');
     const customFlightForm = document.getElementById('custom-flight-form');
 
     // ============================================================================
@@ -295,6 +309,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const departure = document.createElement('div');
         departure.className = 'flightTimeBlock';
         departure.innerHTML = `
+            <div class="flightDate">${formatDisplayDate(flight.departureDate)}</div>
             <div class="flightTime">${flight.departureTime}</div>
             <div class="flightAirportCode">${flight.from}</div>
             <div class="flightCityName">${flight.fromCity}</div>
@@ -345,6 +360,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const arrival = document.createElement('div');
         arrival.className = 'flightTimeBlock';
         arrival.innerHTML = `
+            <div class="flightDate">${formatDisplayDate(flight.arrivalDate)}</div>
             <div class="flightTime">${flight.arrivalTime}</div>
             <div class="flightAirportCode">${flight.to}</div>
             <div class="flightCityName">${flight.toCity}</div>
@@ -397,6 +413,12 @@ document.addEventListener('DOMContentLoaded', function() {
         return card;
     }
 
+    function formatDisplayDate(dateStr) {
+        const date = new Date(dateStr + 'T00:00:00');
+        const options = { month: 'short', day: 'numeric', year: 'numeric' };
+        return date.toLocaleDateString('en-US', options);
+    }
+
     function renderFlights() {
         // Clear existing flights (keep template)
         const existingFlights = flightList.querySelectorAll('.flightCard');
@@ -433,6 +455,10 @@ document.addEventListener('DOMContentLoaded', function() {
         const combinedFlights = [...allFlights, ...customFlights];
         
         filteredFlights = combinedFlights.filter(flight => {
+            // Date filter
+            if (filters.departureDate && flight.departureDate !== filters.departureDate) {
+                return false;
+            }
             // Departure airport filter
             if (filters.departureAirport && flight.from !== filters.departureAirport) {
                 return false;
@@ -534,6 +560,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Departure date filter
+    if (departureDateFilter) {
+        departureDateFilter.addEventListener('change', function() {
+            filters.departureDate = this.value;
+            applyFilters();
+        });
+    }
+
     // Custom flight form submission
     if (customFlightForm) {
         customFlightForm.addEventListener('submit', function(e) {
@@ -544,6 +578,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const aircraft = document.getElementById('custom-aircraft').value;
             const fromCode = document.getElementById('custom-from').value;
             const toCode = document.getElementById('custom-to').value;
+            const departureDate = document.getElementById('custom-departure-date').value;
             const departureTime = document.getElementById('custom-departure-time').value;
             const durationHours = parseInt(document.getElementById('custom-duration-hours').value);
             const durationMinutes = parseInt(document.getElementById('custom-duration-minutes').value);
@@ -563,18 +598,23 @@ document.addEventListener('DOMContentLoaded', function() {
             const distance = Math.round(calculateDistance(fromCode, toCode));
             const emissions = calculateEmissions(distance, stops);
             
-            // Calculate arrival time
+            // Calculate arrival datetime
             const totalMinutes = (durationHours * 60) + durationMinutes;
-            const arrivalTime = calculateArrivalTime(departureTime, totalMinutes);
+            const departureDateTime = createDateTime(departureDate, departureTime);
+            const arrivalDateTime = new Date(departureDateTime.getTime() + totalMinutes * 60000);
+            const arrivalDate = arrivalDateTime.toISOString().split('T')[0];
+            const arrivalTime = formatTime(arrivalDateTime);
             
             // Determine time category
             let timeCategory = 'morning';
-            if (departureTime.includes('PM')) {
-                const hour = parseInt(departureTime.split(':')[0]);
-                if (hour >= 5 && hour < 9) timeCategory = 'evening';
-                else if (hour >= 9 || hour === 12) timeCategory = 'night';
-                else timeCategory = 'afternoon';
-            }
+            const [time, period] = departureTime.split(' ');
+            const [hours] = time.split(':').map(Number);
+            const hour24 = period === 'PM' && hours !== 12 ? hours + 12 : (period === 'AM' && hours === 12 ? 0 : hours);
+            
+            if (hour24 >= 6 && hour24 < 12) timeCategory = 'morning';
+            else if (hour24 >= 12 && hour24 < 17) timeCategory = 'afternoon';
+            else if (hour24 >= 17 && hour24 < 22) timeCategory = 'evening';
+            else timeCategory = 'night';
             
             // Create custom flight object
             const customFlight = {
@@ -589,15 +629,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 to: toCode,
                 toCity: toAirport.city,
                 toName: toAirport.name,
+                departureDate: departureDate,
                 departureTime: departureTime,
+                departureDateTime: departureDateTime,
+                arrivalDate: arrivalDate,
                 arrivalTime: arrivalTime,
+                arrivalDateTime: arrivalDateTime,
                 duration: `${durationHours}h ${durationMinutes}m`,
                 distance: distance,
                 stops: stops,
                 layovers: [],
                 emissions: emissions,
                 price: price,
-                departureTimeCategory: timeCategory,
+                timeCategory: timeCategory,
                 isCustom: true
             };
             
@@ -658,11 +702,11 @@ document.addEventListener('DOMContentLoaded', function() {
 ║ Airline: ${flight.provider.padEnd(39)} ║
 ║ Aircraft: ${flight.aircraft.padEnd(38)} ║
 ╠════════════════════════════════════════════════════╣
-║ Departure: ${departureDateTime.toLocaleString().padEnd(37)} ║
+║ Departure: ${(flight.departureDate + ' ' + flight.departureTime).padEnd(37)} ║
 ║   ${flight.fromCity} (${flight.from})${' '.repeat(43 - flight.fromCity.length - flight.from.length)}║
 ║   ${flight.fromName.padEnd(47)}║
 ║                                                    ║
-║ Arrival: ${arrivalDateTime.toLocaleString().padEnd(39)} ║
+║ Arrival: ${(flight.arrivalDate + ' ' + flight.arrivalTime).padEnd(39)} ║
 ║   ${flight.toCity} (${flight.to})${' '.repeat(43 - flight.toCity.length - flight.to.length)}║
 ║   ${flight.toName.padEnd(47)}║
 ╠════════════════════════════════════════════════════╣

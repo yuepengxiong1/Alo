@@ -994,6 +994,14 @@ html {
     text-align: center;
 }
 
+.flightDate {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
 .flightTime {
     font-size: 1.25rem;
     font-weight: 700;
