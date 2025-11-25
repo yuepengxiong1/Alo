@@ -36,6 +36,7 @@
          
         }
     </script>
+    <script src="debugTools.js"></script>
     <script src="UserAuth.js" defer></script>
     <script src="flightsHandler.js" defer></script>
     <title>Flights ✈️</title>
@@ -50,12 +51,147 @@
     <nav class="nav-bar">
         <a href="main.html" class="nav-item">Main🌱</a>
         <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="dashboard.html" class="nav-item">Dashboard📊</a>
         <a href="flights.html" class="nav-item nav-item-current" aria-current="page">Flights ✈️</a>
         <a href="settings.html" class="nav-item">Settings 🛠️</a>
         <a href="#" class="nav-item" id="logout-button">Log Out</a>
     </nav>
 
     <main class="flightLayout" id="flight-layout">
+        <!-- Flight Search Header -->
+        <div class="flight-search-header">
+            <h2>✈️ Book Your Flight</h2>
+            <div class="departure-selector">
+                <label for="departure-airport">Where are you departing from?</label>
+                <select id="departure-airport" class="airport-select">
+                    <option value="">Select departure airport...</option>
+                    <option value="JFK">JFK - John F. Kennedy Intl (New York)</option>
+                    <option value="LAX">LAX - Los Angeles Intl (Los Angeles)</option>
+                    <option value="ORD">ORD - O'Hare Intl (Chicago)</option>
+                    <option value="ATL">ATL - Hartsfield-Jackson Intl (Atlanta)</option>
+                    <option value="DFW">DFW - Dallas/Fort Worth Intl (Dallas)</option>
+                    <option value="DEN">DEN - Denver Intl (Denver)</option>
+                    <option value="SFO">SFO - San Francisco Intl (San Francisco)</option>
+                    <option value="SEA">SEA - Seattle-Tacoma Intl (Seattle)</option>
+                    <option value="LAS">LAS - Harry Reid Intl (Las Vegas)</option>
+                    <option value="MCO">MCO - Orlando Intl (Orlando)</option>
+                    <option value="MIA">MIA - Miami Intl (Miami)</option>
+                    <option value="PHX">PHX - Phoenix Sky Harbor Intl (Phoenix)</option>
+                    <option value="IAH">IAH - George Bush Intercontinental (Houston)</option>
+                    <option value="BOS">BOS - Logan Intl (Boston)</option>
+                    <option value="MSP">MSP - Minneapolis-St. Paul Intl (Minneapolis)</option>
+                    <option value="DTW">DTW - Detroit Metro Wayne County (Detroit)</option>
+                    <option value="PHL">PHL - Philadelphia Intl (Philadelphia)</option>
+                    <option value="LGA">LGA - LaGuardia (New York)</option>
+                    <option value="BWI">BWI - Baltimore/Washington Intl (Baltimore)</option>
+                    <option value="SLC">SLC - Salt Lake City Intl (Salt Lake City)</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Custom Flight Entry -->
+        <div class="custom-flight-section">
+            <h2>✨ Add Custom Flight</h2>
+            <p>Can't find your flight? Add it manually and it will appear in your flight list.</p>
+            <form id="custom-flight-form" class="custom-flight-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Airline Name</label>
+                        <input type="text" id="custom-airline" required placeholder="e.g., Delta Air Lines">
+                    </div>
+                    <div class="form-group">
+                        <label>Flight Number</label>
+                        <input type="text" id="custom-flight-number" required placeholder="e.g., DL1234">
+                    </div>
+                    <div class="form-group">
+                        <label>Aircraft</label>
+                        <input type="text" id="custom-aircraft" required placeholder="e.g., Boeing 737-800">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>From Airport</label>
+                        <select id="custom-from" required>
+                            <option value="">Select...</option>
+                            <option value="JFK">JFK - John F. Kennedy Intl (New York)</option>
+                            <option value="LAX">LAX - Los Angeles Intl (Los Angeles)</option>
+                            <option value="ORD">ORD - O'Hare Intl (Chicago)</option>
+                            <option value="ATL">ATL - Hartsfield-Jackson Intl (Atlanta)</option>
+                            <option value="DFW">DFW - Dallas/Fort Worth Intl (Dallas)</option>
+                            <option value="DEN">DEN - Denver Intl (Denver)</option>
+                            <option value="SFO">SFO - San Francisco Intl (San Francisco)</option>
+                            <option value="SEA">SEA - Seattle-Tacoma Intl (Seattle)</option>
+                            <option value="LAS">LAS - Harry Reid Intl (Las Vegas)</option>
+                            <option value="MCO">MCO - Orlando Intl (Orlando)</option>
+                            <option value="MIA">MIA - Miami Intl (Miami)</option>
+                            <option value="PHX">PHX - Phoenix Sky Harbor Intl (Phoenix)</option>
+                            <option value="IAH">IAH - George Bush Intercontinental (Houston)</option>
+                            <option value="BOS">BOS - Logan Intl (Boston)</option>
+                            <option value="MSP">MSP - Minneapolis-St. Paul Intl (Minneapolis)</option>
+                            <option value="DTW">DTW - Detroit Metro Wayne County (Detroit)</option>
+                            <option value="PHL">PHL - Philadelphia Intl (Philadelphia)</option>
+                            <option value="LGA">LGA - LaGuardia (New York)</option>
+                            <option value="BWI">BWI - Baltimore/Washington Intl (Baltimore)</option>
+                            <option value="SLC">SLC - Salt Lake City Intl (Salt Lake City)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>To Airport</label>
+                        <select id="custom-to" required>
+                            <option value="">Select...</option>
+                            <option value="JFK">JFK - John F. Kennedy Intl (New York)</option>
+                            <option value="LAX">LAX - Los Angeles Intl (Los Angeles)</option>
+                            <option value="ORD">ORD - O'Hare Intl (Chicago)</option>
+                            <option value="ATL">ATL - Hartsfield-Jackson Intl (Atlanta)</option>
+                            <option value="DFW">DFW - Dallas/Fort Worth Intl (Dallas)</option>
+                            <option value="DEN">DEN - Denver Intl (Denver)</option>
+                            <option value="SFO">SFO - San Francisco Intl (San Francisco)</option>
+                            <option value="SEA">SEA - Seattle-Tacoma Intl (Seattle)</option>
+                            <option value="LAS">LAS - Harry Reid Intl (Las Vegas)</option>
+                            <option value="MCO">MCO - Orlando Intl (Orlando)</option>
+                            <option value="MIA">MIA - Miami Intl (Miami)</option>
+                            <option value="PHX">PHX - Phoenix Sky Harbor Intl (Phoenix)</option>
+                            <option value="IAH">IAH - George Bush Intercontinental (Houston)</option>
+                            <option value="BOS">BOS - Logan Intl (Boston)</option>
+                            <option value="MSP">MSP - Minneapolis-St. Paul Intl (Minneapolis)</option>
+                            <option value="DTW">DTW - Detroit Metro Wayne County (Detroit)</option>
+                            <option value="PHL">PHL - Philadelphia Intl (Philadelphia)</option>
+                            <option value="LGA">LGA - LaGuardia (New York)</option>
+                            <option value="BWI">BWI - Baltimore/Washington Intl (Baltimore)</option>
+                            <option value="SLC">SLC - Salt Lake City Intl (Salt Lake City)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure Date</label>
+                        <input type="date" id="custom-departure-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure Time</label>
+                        <input type="text" id="custom-departure-time" required placeholder="e.g., 8:30 AM">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Duration (hours)</label>
+                        <input type="number" id="custom-duration-hours" required placeholder="e.g., 5" min="0" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (minutes)</label>
+                        <input type="number" id="custom-duration-minutes" required placeholder="e.g., 30" min="0" max="59" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Stops</label>
+                        <input type="number" id="custom-stops" required placeholder="0" min="0" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="custom-price" required placeholder="e.g., 299" min="0" step="1">
+                    </div>
+                </div>
+                <button type="submit" class="add-custom-flight-btn">➕ Add Flight to List</button>
+            </form>
+        </div>
+
         <!-- Eco-Efficiency Info Banner -->
         <div class="eco-info-banner">
             <h2>🌍 Eco-Efficient Flight Selection</h2>
@@ -67,6 +203,12 @@
         </div>
 
         <aside class="flightFilters" id="flight-filters">
+            <!-- Date Filter -->
+            <div class="flightFilterGroup">
+                <h3 class="flightFilterTitle">📅 Departure Date</h3>
+                <input type="date" id="departure-date-filter" class="flightFilterRange" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-primary);" />
+            </div>
+
             <!-- Eco Filter -->
             <div class="flightFilterGroup flight-filter-eco">
                 <h3 class="flightFilterTitle">🌱 Eco-Efficiency</h3>

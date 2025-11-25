@@ -49,6 +49,7 @@
     <nav class="nav-bar">
         <a href="main.html" class="nav-item">Main🌱</a>
         <a href="profile.html" class="nav-item">Profile👤</a>
+        <a href="dashboard.html" class="nav-item">Dashboard📊</a>
         <a href="flights.html" class="nav-item">Flights ✈️</a>
         <a href="settings.html" class="nav-item nav-item-current" aria-current="page">Settings 🛠️</a>
         <a href="#" class="nav-item" id="logout-button">Log Out</a>
@@ -157,15 +158,15 @@
             const messages = {
                 normal: {
                     title: "Normal Mode Activated! 🌱",
-                    text: "You will lose 15 points per day of no activity! Good luck!"
+                    text: "You will lose 5 points per day! Good luck!"
                 },
                 hard: {
                     title: "Hard Mode Activated! 🔥",
-                    text: "Increased challenge! You will lose 25 points per day of inactivity! Good luck!"
+                    text: "Increased challenge! You will lose 15 points per day! Good luck!"
                 },
                 expert: {
                     title: "Expert Mode Activated! ⚡",
-                    text: "Maximum difficulty! Only for the most eco-friendly! You will lose 35 points per day of inactivity! Good luck!"
+                    text: "Maximum difficulty! Only for the most eco-friendly! You will lose 25 points per day! Good luck!"
                 }
             };
             
@@ -182,7 +183,7 @@
             // hide popup after few seconds
             setTimeout(function() {
                 popup.classList.remove('show');
-            }, 3800);
+            }, 1000);
         });
 
         // Load saved difficulty on page load

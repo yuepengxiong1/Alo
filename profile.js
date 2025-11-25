@@ -10,6 +10,8 @@ const dobInput = document.getElementById('dob');
 const bioInput = document.getElementById('bio');
 const plantScoreInput = document.getElementById('plant-score');
 
+let currentImageData = null;
+
 // save button
 const saveBtn = document.getElementById('save-profile-btn');
 
@@ -27,22 +29,32 @@ function loadProfileData() {
     const savedDOB = loadData('BD');
     const savedBio = loadData('BI');
     const savedPlantScore = loadData('PS');
+    const savedImage = loadData('PF');
     
     if (savedDisplayName) displayNameInput.value = savedDisplayName;
     if (savedDOB) dobInput.value = savedDOB;
     if (savedBio) bioInput.value = savedBio;
+    if (savedImage) {
+        imagePreview.src = savedImage;
+        imagePreview.classList.add('active');
+        imagePlaceholder.style.display = 'none';
+        currentImageData = savedImage;
+    }
 
     plantScoreInput.value = `Plant Score: ${savedPlantScore || 0}`;
 }
 
 // save profile data 
 function saveProfileData() {
-    // Saves each piece of data separately 
+    // Saves each piece of data separately
     saveData('DS', displayNameInput.value); 
     saveData('BD', dobInput.value);      
-    saveData('BI', bioInput.value);      
+    saveData('BI', bioInput.value);
+    if (currentImageData) {
+        saveData('PF', currentImageData);
+    }
     
-    // visual feedback
+    // Visual feedback
     saveBtn.textContent = 'Saved!';
     saveBtn.style.backgroundColor = 'var(--accent-green-light)';
     
@@ -95,9 +107,22 @@ imageUpload.addEventListener('change', (e) => {
         const reader = new FileReader();
         
         reader.onload = (event) => {
-            imagePreview.src = event.target.result;
-            imagePreview.classList.add('active');
-            imagePlaceholder.style.display = 'none';
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const size = 150;
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, size, size);
+                const compressedImage = canvas.toDataURL('image/jpeg', 0.7);
+                
+                imagePreview.src = compressedImage;
+                imagePreview.classList.add('active');
+                imagePlaceholder.style.display = 'none';
+                currentImageData = compressedImage;
+            };
+            img.src = event.target.result;
         };
         
         reader.readAsDataURL(file);
