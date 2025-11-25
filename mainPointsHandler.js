@@ -64,7 +64,28 @@ document.addEventListener('DOMContentLoaded', function() {
         const shuffled = arr.slice().sort(() => 0.5 - Math.random());
         return shuffled.slice(0, count);
     }
-
+    //difficulty settings
+    function applyDailyPenalty() {
+        const today = new Date().toISOString().split('T')[0];
+        const lastPenaltyDate = localStorage.getItem('LP');
+    
+        if (lastPenaltyDate === today) {
+            return;
+        }
+    
+        const difficulty = localStorage.getItem('difficulty') || 'normal';
+    
+        let penalty = 5;
+        if (difficulty === 'hard') {
+            penalty = 15;
+        } else if (difficulty === 'expert') {
+            penalty = 25;
+        }
+    
+        currentPoints = Math.max(0, currentPoints - penalty);
+        saveData('PS', String(currentPoints));
+        localStorage.setItem('LP', today);
+    }
     // ============================================================================
     // CO2 TRACKING MODULE
     // ============================================================================
@@ -114,10 +135,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function readCo2Data() {
-            let today = Number(localStorage.getItem("co2Today") || 0);
+            let today = Number(loadData("C2T") || 0);
             let weekArr = [];
             try {
-                const raw = localStorage.getItem("co2Week");
+                const raw = loadData("C2W");
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
@@ -125,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 }
             } catch {}
-            let lastWeek = Number(localStorage.getItem("co2LastWeek") || 0);
+            let lastWeek = Number(loadData("C2L") || 0);
             const weekAvg = weekArr.length > 0 ? weekArr.reduce((a, b) => a + b, 0) / weekArr.length : 0;
             return { today, weekAvg, lastWeek };
         }
@@ -192,6 +213,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================================================
     // PROGRESS & LEVEL FUNCTIONS
     // ============================================================================
+    function updatePlantImage() {
+        const plantImage = document.getElementById('plant-image');
+        if (plantImage) {
+            plantImage.src = `/images/levels/Level${currentLevel}.png`;
+            plantImage.alt = `Plant at level ${currentLevel} - ${getPlantStage(currentLevel)}`;
+        }
+    }
+
     function updateLevelProgressBar() {
         totalPoints += currentPoints;
         const percentage = (currentPoints / pointsNeeded) * 100;
@@ -205,9 +234,11 @@ document.addEventListener('DOMContentLoaded', function() {
             currentPoints = currentPoints - pointsNeeded;
             pointsNeeded = pointsNeeded * 2;
             
-            // Save updated level and points
+            // Save updated level, points, total points, and points needed
             saveData('LV', String(currentLevel));
             saveData('PS', String(currentPoints));
+            saveData('TP', String(totalPoints));
+            saveData('PN', String(pointsNeeded));
             
             alert('Level Up! You are now level ' + currentLevel + '! Next level requires ' + pointsNeeded + ' points.');
             let newPercentage = (currentPoints / pointsNeeded) * 100;
@@ -217,8 +248,10 @@ document.addEventListener('DOMContentLoaded', function() {
             maxPointsLabel.textContent = pointsNeeded;
             document.getElementById('current-level').textContent = currentLevel;
             document.getElementById('plant-stage').textContent = getPlantStage(currentLevel);
+            updatePlantImage();
             updateLevelProgressBar();
         }
+        updatePlantImage();
     }
 
     // ============================================================================
@@ -238,10 +271,24 @@ document.addEventListener('DOMContentLoaded', function() {
         const front = document.createElement('div');
         front.className = 'card-face card-front';
         const img = document.createElement('img');
-        img.src = task.image;
         img.alt = task.name;
         img.loading = 'lazy';
-        img.onerror = () => { img.style.visibility = 'hidden'; };
+        
+        // Try multiple image formats
+        const extensions = ['png', 'webp', 'jpg', 'jpeg'];
+        let currentIndex = 0;
+        
+        function tryNextExtension() {
+            if (currentIndex < extensions.length) {
+                img.src = `/images/tasks/${task.id}.${extensions[currentIndex]}`;
+                currentIndex++;
+            } else {
+                img.src = task.defaultImage; // Use default if all fail
+            }
+        }
+        
+        img.onerror = tryNextExtension;
+        tryNextExtension(); // Start with first extension
         const frontLabel = document.createElement('div');
         frontLabel.className = 'card-front-label';
         frontLabel.textContent = task.name;
@@ -371,14 +418,14 @@ document.addEventListener('DOMContentLoaded', function() {
             // Update CO2 tracking
             if (task && task.emissions) {
                 // Get current CO2 saved today
-                let co2Today = Number(localStorage.getItem("co2Today") || 0);
+                let co2Today = Number(loadData("C2T") || 0);
                 co2Today += task.emissions;
-                localStorage.setItem("co2Today", co2Today);
+                saveData("C2T", String(co2Today));
                 
                 // Update weekly array
                 try {
                     let weekArr = [];
-                    const raw = localStorage.getItem("co2Week");
+                    const raw = loadData("C2W");
                     if (raw) {
                         const parsed = JSON.parse(raw);
                         if (Array.isArray(parsed)) {
@@ -393,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         weekArr[0] = co2Today;
                     }
                     
-                    localStorage.setItem("co2Week", JSON.stringify(weekArr));
+                    saveData("C2W", JSON.stringify(weekArr));
                 } catch (e) {
                     console.error("Error updating weekly CO2:", e);
                 }
@@ -417,9 +464,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 saveData('CT', completedTasks);
                 
-                // Update PlantScore (total points) and Level
+                // Update PlantScore (current points), Level, TotalPoints, and PointsNeeded
                 saveData('PS', String(currentPoints));
                 saveData('LV', String(currentLevel));
+                saveData('TP', String(totalPoints));
+                saveData('PN', String(pointsNeeded));
             }
         });
 
@@ -478,19 +527,31 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         
+        // Load TotalPoints
+        const savedTotalPoints = loadData('TP');
+        if (savedTotalPoints) {
+            totalPoints = parseInt(savedTotalPoints) || 0;
+        }
+        
+        // Load PointsNeeded (override calculated value if stored)
+        const savedPointsNeeded = loadData('PN');
+        if (savedPointsNeeded) {
+            pointsNeeded = parseInt(savedPointsNeeded) || 50;
+        }
+        
         // Load completed tasks and restore completed list
         const completedTasks = loadData('CT');
         if (completedTasks && completedBox) {
             const taskIdentifiers = completedTasks.split(',').filter(n => n.trim());
-            // Reverse to show most recent first
-            taskIdentifiers.reverse().forEach(identifier => {
-                const task = allTasks.find(t => t.taskIdentifier === identifier);
+            // Iterate in reverse order to show most recent first (matching finish button behavior)
+            for (let i = taskIdentifiers.length - 1; i >= 0; i--) {
+                const task = allTasks.find(t => t.taskIdentifier === taskIdentifiers[i]);
                 if (task) {
                     const completedLi = document.createElement('li');
                     completedLi.textContent = task.name + ' (+' + task.points + ' pts)';
                     completedBox.appendChild(completedLi);
                 }
-            });
+            }
         }
         
         // Update UI elements
@@ -500,6 +561,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (document.getElementById('plant-stage')) {
             document.getElementById('plant-stage').textContent = getPlantStage(currentLevel);
         }
+        
+        // Update plant image based on loaded level
+        updatePlantImage();
     }
 
     // ============================================================================
@@ -511,6 +575,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Load saved data
     loadSavedData();
+
+    //daily point loss
+    applyDailyPenalty();
 
     const selectedTasks = getRandomTasks(allTasks, 10);
     selectedTasks.forEach(task => {

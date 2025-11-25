@@ -549,14 +549,14 @@ Accept this flight?
 
         if (confirm(confirmation)) {
             // Add CO2 to daily tracking
-            let co2Today = Number(localStorage.getItem("co2Today") || 0);
+            let co2Today = Number(loadData("C2T") || 0);
             co2Today += flight.emissions;
-            localStorage.setItem("co2Today", co2Today);
+            saveData("C2T", String(co2Today));
 
             // Update weekly array
             try {
                 let weekArr = [];
-                const raw = localStorage.getItem("co2Week");
+                const raw = loadData("C2W");
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
@@ -570,7 +570,7 @@ Accept this flight?
                     weekArr[0] = co2Today;
                 }
 
-                localStorage.setItem("co2Week", JSON.stringify(weekArr));
+                saveData("C2W", JSON.stringify(weekArr));
             } catch (e) {
                 console.error("Error updating weekly CO2:", e);
             }
