@@ -887,7 +887,7 @@ document.addEventListener('DOMContentLoaded', function() {
         !completedIdentifiers.has(task.taskIdentifier)
     );
     
-    const selectedTasks = getRandomTasks(availableTasks, 10);
+    const selectedTasks = getRandomTasks(availableTasks, 21);
     selectedTasks.forEach(task => {
         objectList.appendChild(createTaskCard(task));
     });
