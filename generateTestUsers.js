@@ -54,8 +54,8 @@ function generateTestUsers(count = 10, clearExisting = false) {
         { taskIdentifier: 'P', emissions: 0.6, points: 10 },
         { taskIdentifier: 'Q', emissions: 0.2, points: 5 },
         { taskIdentifier: 'R', emissions: 5.0, points: 25 },
-        { taskIdentifier: 'S', emissions: 0.5, points: 10 },
-        { taskIdentifier: 'T', emissions: 0.5, points: 15 },
+        { taskIdentifier: 'S', emissions: 20.5, points: 10 },
+        { taskIdentifier: 'T', emissions: 10.5, points: 15 },
         { taskIdentifier: 'U', emissions: 0.02, points: 5 }
     ];
     
@@ -118,7 +118,7 @@ function generateTestUsers(count = 10, clearExisting = false) {
         localStorage.setItem(username, 'true');
         localStorage.setItem(`${username}:DisplayName`, displayName);
         localStorage.setItem(`${username}:BirthDay`, birthday);
-        localStorage.setItem(`${username}:BIo`, bio);
+        localStorage.setItem(`${username}:Bio`, bio);
         localStorage.setItem(`${username}:Level`, String(level));
         localStorage.setItem(`${username}:PlantScore`, String(currentPoints));
         localStorage.setItem(`${username}:TotalPoints`, String(totalPoints));
@@ -171,7 +171,7 @@ function clearTestUsers() {
             // This is the user marker (e.g., "testuser1")
             const username = key;
             const dataKeys = [
-                `:DisplayName`, `:BirthDay`, `:BIo`, `:Level`, `:PlantScore`,
+                `:DisplayName`, `:BirthDay`, `:Bio`, `:Level`, `:PlantScore`,
                 `:TotalPoints`, `:PointsNeeded`, `:CompletedTasks`, `:CO2Today`,
                 `:CO2Week`, `:CO2LastWeek`, `:LastOnline`, `:HighestAccepted`
             ];
