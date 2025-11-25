@@ -129,6 +129,47 @@
     transition: background 0.2s;
     position: relative;
     background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+}
+
+.day-number {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.event-indicators {
+    display: flex;
+    gap: 3px;
+    margin: 2px 0;
+}
+
+.event-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.flight-dot {
+    background: #e74c3c;
+}
+
+.task-dot {
+    background: var(--accent-green);
+}
+
+.day-co2 {
+    font-size: 0.65rem;
+    color: #e74c3c;
+    font-weight: 600;
+    background: rgba(231, 76, 60, 0.1);
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-top: auto;
+    white-space: nowrap;
 }
 
 .calendar-day:hover {
@@ -143,29 +184,10 @@
 .calendar-day.today {
     background: var(--accent-green-light);
     border-color: var(--accent-green);
+}
+
+.calendar-day.today .day-number {
     font-weight: bold;
-}
-
-.calendar-day.has-event::after {
-    content: '';
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent-green);
-}
-
-.calendar-day.has-flight::after {
-    background: #e74c3c;
-}
-
-.calendar-day.has-multiple::after {
-    width: 8px;
-    height: 8px;
-    background: linear-gradient(135deg, var(--accent-green) 50%, #e74c3c 50%);
 }
 
 .calendar-legend {

@@ -90,7 +90,11 @@ document.addEventListener('DOMContentLoaded', function() {
         for (let i = 1; i <= daysInMonth; i++) {
             const day = document.createElement('div');
             day.className = 'calendar-day';
-            day.textContent = i;
+            
+            const dayNumber = document.createElement('div');
+            dayNumber.className = 'day-number';
+            dayNumber.textContent = i;
+            day.appendChild(dayNumber);
             
             // Check if today
             if (i === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
@@ -101,16 +105,49 @@ document.addEventListener('DOMContentLoaded', function() {
             const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
             if (events[dateKey]) {
                 const eventTypes = events[dateKey];
-                if (eventTypes.tasks && eventTypes.flights) {
-                    day.classList.add('has-multiple');
-                } else if (eventTypes.flights) {
+                const eventContainer = document.createElement('div');
+                eventContainer.className = 'event-indicators';
+                
+                // Calculate total CO2 for the day
+                let totalCO2 = 0;
+                
+                if (eventTypes.flights) {
                     day.classList.add('has-flight');
-                } else {
+                    eventTypes.flights.forEach(flight => {
+                        totalCO2 += parseFloat(flight.emissions) || 0;
+                    });
+                    
+                    const flightIndicator = document.createElement('div');
+                    flightIndicator.className = 'event-dot flight-dot';
+                    flightIndicator.title = `${eventTypes.flights.length} flight(s)`;
+                    eventContainer.appendChild(flightIndicator);
+                }
+                
+                if (eventTypes.tasks) {
                     day.classList.add('has-event');
+                    const taskIndicator = document.createElement('div');
+                    taskIndicator.className = 'event-dot task-dot';
+                    taskIndicator.title = `${eventTypes.tasks.length} task(s)`;
+                    eventContainer.appendChild(taskIndicator);
+                }
+                
+                if (eventTypes.flights && eventTypes.tasks) {
+                    day.classList.add('has-multiple');
+                }
+                
+                day.appendChild(eventContainer);
+                
+                // Add CO2 display if there are flights
+                if (totalCO2 > 0) {
+                    const co2Display = document.createElement('div');
+                    co2Display.className = 'day-co2';
+                    co2Display.textContent = `${totalCO2.toFixed(0)}kg`;
+                    co2Display.title = `${totalCO2} kg CO₂`;
+                    day.appendChild(co2Display);
                 }
             }
             
-            day.addEventListener('click', () => showDayEvents(dateKey));
+            day.addEventListener('click', () => showDayEvents(dateKey, events[dateKey]));
             calendarGrid.appendChild(day);
         }
         
@@ -141,14 +178,88 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         
+        // Get accepted tasks
+        const acceptedTasks = loadData('AC') || '';
+        if (acceptedTasks) {
+            const taskIds = acceptedTasks.split(',').filter(t => t.trim());
+            taskIds.forEach(taskId => {
+                const taskData = loadData('AC' + taskId);
+                if (taskData) {
+                    try {
+                        const task = JSON.parse(taskData);
+                        if (task.dueDate) {
+                            const taskDate = new Date(task.dueDate);
+                            if (taskDate.getFullYear() === year && taskDate.getMonth() === month) {
+                                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(taskDate.getDate()).padStart(2, '0')}`;
+                                if (!events[dateKey]) events[dateKey] = {};
+                                if (!events[dateKey].tasks) events[dateKey].tasks = [];
+                                events[dateKey].tasks.push(task);
+                            }
+                        }
+                    } catch (e) {
+                        console.error('Error parsing task data:', e);
+                    }
+                }
+            });
+        }
+        
         return events;
     }
     
-    function showDayEvents(dateKey) {
-        const events = getEventsForMonth(currentYear, currentMonth);
-        if (events[dateKey]) {
-            alert('Events on ' + dateKey + ':\n' + JSON.stringify(events[dateKey], null, 2));
+    function showDayEvents(dateKey, eventData) {
+        if (!eventData) return;
+        
+        const date = new Date(dateKey + 'T00:00:00');
+        const dateStr = date.toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            month: 'long', 
+            day: 'numeric',
+            year: 'numeric'
+        });
+        
+        let message = `📅 Events for ${dateStr}\n\n`;
+        let totalCO2 = 0;
+        
+        // Show flights
+        if (eventData.flights && eventData.flights.length > 0) {
+            message += `✈️ FLIGHTS (${eventData.flights.length}):\n`;
+            eventData.flights.forEach((flight, index) => {
+                const depTime = new Date(flight.departureDateTime);
+                const timeStr = depTime.toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit'
+                });
+                message += `\n${index + 1}. ${flight.flightNumber || 'Flight'}\n`;
+                message += `   ${flight.from} → ${flight.to}\n`;
+                message += `   Departure: ${timeStr}\n`;
+                message += `   CO₂: ${flight.emissions} kg\n`;
+                message += `   Status: ${flight.status || 'scheduled'}\n`;
+                totalCO2 += parseFloat(flight.emissions) || 0;
+            });
+            message += '\n';
         }
+        
+        // Show tasks
+        if (eventData.tasks && eventData.tasks.length > 0) {
+            message += `✓ TASKS (${eventData.tasks.length}):\n`;
+            eventData.tasks.forEach((task, index) => {
+                message += `\n${index + 1}. ${task.title || task.name || 'Task'}\n`;
+                if (task.description) {
+                    message += `   ${task.description}\n`;
+                }
+                if (task.points) {
+                    message += `   Points: ${task.points}\n`;
+                }
+            });
+            message += '\n';
+        }
+        
+        // Show total CO2
+        if (totalCO2 > 0) {
+            message += `\n🌍 Total CO₂ Impact: ${totalCO2.toFixed(1)} kg\n`;
+        }
+        
+        alert(message);
     }
     
     function renderUpcomingEvents() {

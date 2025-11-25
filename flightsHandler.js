@@ -197,11 +197,17 @@ document.addEventListener('DOMContentLoaded', function() {
             const timeCategories = ['morning', 'afternoon', 'evening', 'night'];
             const departureTimeCategory = timeCategories[Math.floor(Math.random() * timeCategories.length)];
             
-            // Generate flight date
-            const flightDate = generateFlightDate();
+            // Generate flight date and times
+            const departureDate = generateFlightDate();
             const departureTime = generateDepartureTime(departureTimeCategory);
             const durationMinutes = calculateDuration(distance, stops);
-            const arrivalTime = calculateArrivalTime(departureTime, durationMinutes);
+            
+            // Calculate departure and arrival datetime
+            const departureDateTime = createDateTime(departureDate, departureTime);
+            const arrivalDateTime = new Date(departureDateTime.getTime() + durationMinutes * 60000);
+            const arrivalDate = arrivalDateTime.toISOString().split('T')[0];
+            const arrivalTime = formatTime(arrivalDateTime);
+            
             const flightNumber = generateFlightNumber(airline.code);
             const aircraft = generateAircraft();
 
@@ -221,8 +227,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 price: price,
                 emissions: emissions,
                 departureTimeCategory: departureTimeCategory,
+                departureDate: departureDate,
                 departureTime: departureTime,
+                departureDateTime: departureDateTime,
+                arrivalDate: arrivalDate,
                 arrivalTime: arrivalTime,
+                arrivalDateTime: arrivalDateTime,
                 duration: formatDuration(durationMinutes),
                 durationMinutes: durationMinutes,
                 distance: Math.round(distance),
@@ -417,6 +427,28 @@ document.addEventListener('DOMContentLoaded', function() {
         const date = new Date(dateStr + 'T00:00:00');
         const options = { month: 'short', day: 'numeric', year: 'numeric' };
         return date.toLocaleDateString('en-US', options);
+    }
+
+    function createDateTime(dateStr, timeStr) {
+        // Convert 12-hour time to 24-hour format
+        const [time, period] = timeStr.split(' ');
+        let [hours, minutes] = time.split(':').map(Number);
+        
+        if (period === 'PM' && hours !== 12) hours += 12;
+        if (period === 'AM' && hours === 12) hours = 0;
+        
+        const time24h = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        
+        // Create Date object
+        return new Date(`${dateStr}T${time24h}:00`);
+    }
+
+    function formatTime(dateObj) {
+        const hours = dateObj.getHours();
+        const minutes = dateObj.getMinutes();
+        const period = hours >= 12 ? 'PM' : 'AM';
+        const displayHours = hours % 12 || 12;
+        return `${displayHours}:${String(minutes).padStart(2, '0')} ${period}`;
     }
 
     function renderFlights() {
@@ -663,36 +695,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // FLIGHT SELECTION & CO2 TRACKING
     // ============================================================================
     function handleFlightSelect(flight) {
-        // Prompt for departure date only
-        const today = new Date();
-        const dateStr = today.toISOString().split('T')[0];
+        // Use the flight's scheduled departure date and time directly
+        const departureDate = flight.departureDate;
+        const departureTime = flight.departureTime;
         
-        const departureDate = prompt(`When is your flight departing?\n\nEnter date (YYYY-MM-DD):`, dateStr);
-        if (!departureDate) return;
-        
-        // Convert flight's departure time (e.g., "8:30 AM") to 24-hour format
-        function convertTo24Hour(time12h) {
-            const [time, period] = time12h.split(' ');
-            let [hours, minutes] = time.split(':').map(Number);
-            
-            if (period === 'PM' && hours !== 12) hours += 12;
-            if (period === 'AM' && hours === 12) hours = 0;
-            
-            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
-        }
-        
-        const time24h = convertTo24Hour(flight.departureTime);
-        
-        // Create departure datetime using flight's scheduled time
-        const departureDateTime = new Date(`${departureDate}T${time24h}:00`);
-        if (isNaN(departureDateTime.getTime())) {
-            alert('Invalid date. Please try again.');
-            return;
-        }
+        // Create departure datetime using flight's scheduled date and time
+        const departureDateTime = flight.departureDateTime;
         
         // Calculate arrival datetime
-        const durationMinutes = parseInt(flight.duration.split('h')[0]) * 60 + parseInt(flight.duration.split('h')[1].trim().split('m')[0]);
-        const arrivalDateTime = new Date(departureDateTime.getTime() + durationMinutes * 60000);
+        const arrivalDateTime = flight.arrivalDateTime;
         
         const confirmation = `
 ╔════════════════════════════════════════════════════╗
